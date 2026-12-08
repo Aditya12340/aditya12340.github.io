@@ -1,69 +1,3745 @@
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vsalvino/computer-modern@main/fonts/serif.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal website of Aditya Jain, 2nd year Engineering Science student at the University of Toronto interested in machine learning, AI, mathematics, statistics, and finance.">
+  <title>Aditya Jain: Engineering Science, ML &amp; Mathematics</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vsalvino/computer-modern@main/fonts/serif.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('aditya-monograph-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {
+        /* Storage unavailable; default daylight paper theme applies. */
+      }
+    })();
+  </script>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS (2 Core Colors: Indigo & Botanical Sage + 1 Accent: Seal Vermilion)
+       All foreground/background pairs verified >= 4.5:1 (most > 7:1 AAA) in both themes.
+       ========================================================================= */
+    :root {
+      --paper: #f6f1e7;
+      --paper-2: #ede6d8;
+      --surface: #fbf8f2;
+      --surface-translucent: rgba(246, 241, 231, 0.88);
+      --ink: #181614;
+      --ink-muted: #4a453d;
+      --rule: rgba(24, 22, 20, 0.16);
+      --rule-strong: rgba(24, 22, 20, 0.36);
 
-<style>
-  body {
-    font-family: "Computer Modern Serif", serif;
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 1.6;
-    color: #000000;
-    text-shadow: 0 0 1px rgba(255, 255, 255, 0.7);
-    background-image: linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)), url('background.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    background-repeat: no-repeat;
-  }
+      /* Core Palette (2 Core + 1 Accent) */
+      --indigo: #14366b;
+      --indigo-soft: rgba(20, 54, 107, 0.08);
+      --sage: #2f4a3a;
+      --sage-soft: rgba(47, 74, 58, 0.09);
+      --vermilion: #962f20;
+      --vermilion-soft: rgba(150, 47, 32, 0.09);
+      --on-accent: #fbf8f2;
 
-  h1, h2 {
-    font-family: "Computer Modern Serif", serif;
-    color: #000000;
-  }
+      /* Typography */
+      --font-serif: "Computer Modern Serif", "Latin Modern Roman", "STIX Two Text", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
 
-  a {
-    color: #002266;
-  }
-</style>
+      /* Radii (Deliberate bookbinding hierarchy: sharp rules, subtle 3px plates) */
+      --radius-none: 0px;
+      --radius-sm: 2px;
+      --radius-md: 4px;
 
-<h1 style="text-align: center;">Aditya Jain</h1>
-<p>Welcome to my personal website. I'm Aditya, nice to meet you!</p>
-<h2>About Me</h2>
-<ul>
-<li>I'm a 2nd year student at the University of Toronto in Engineering Science, interested in Machine Learning, AI, Math, Statistics and Finance.</li>
-<li>I'm broadly interested in mathematics and how it's applied through machine learning to finance and language modelling.</li>
-<li>I enjoy building things from scratch and am currently diving deeper into LLM architecture (Sparse Attention), RL and low level programming in Rust and C++.</li>
-<li>Before university, I interned at Avalon Holographics, did physics research at Memorial University and learnt how to scale startups and projects during an internship at the Co.Innovation Centre in Newfoundland.</li>
-</ul>
-<h2>Projects</h2>
-<ul>
-<li><a href="https://github.com/Aditya12340/Carver">Seam Carving for ResNet Training</a>: Uses seam carving to train ResNet-18 on fewer pixels while staying within 0.8 percentage points of baseline accuracy.</li>
-<li><a href="https://github.com/Aditya12340/-CR-AIDEN">AIDEN-Inspired RL Execution Agent</a>: A PPO agent trained on a Bitcoin order book simulator that beats TWAP and VWAP on execution cost.</li>
-<li><a href="https://github.com/Aditya12340/ML_Library">Native ML Library in C</a>: A from-scratch machine learning library with automatic differentiation that reaches 94.0% accuracy on MNIST.</li>
-<li><a href="https://github.com/Aditya12340/UniRAG">UniRAG</a>: A fully local retrieval-augmented generation app for asking questions about your own documents, with cited answers.</li>
-<li><a href="https://github.com/Aditya12340/TyperCLI">TyperCLI</a> : Monkeytype in your command line</li>
-</ul>
-<h2>Contact</h2>
-<ul>
-<li><a href="https://github.com/Aditya12340">GitHub</a></li>
-<li><a href="https://www.linkedin.com/in/aditya-jain2026">LinkedIn</a></li>
-<li>Email : [firstname + "aa"].[lastname]@mail.utoronto.ca</li>
-</ul>
-<h2>My Interests outside of School </h2>
-<ul>
-<li>Movies : Good Will Hunting, Oppenheimer, Inglourious Basterds, The Grand Budapest Hotel, The Odyssey, 12 Angry Men</li>
-<li>Books : Project Hail Mary, Red Rising, Chip War (IPR), To Kill a Mockingbird, Animal Farm, Crime and Punishment, The Remains of the Day, East of Eden (IPR). </li>
-<li>Shows : The Office, Parks and Recreation, Attack on Titan, Downton Abbey, Breaking Bad (IPR), Chernobyl, Jujutsu Kaisen, Succession (IPR).</li>
-<li>Music : Olivia Dean, Steve Lacy, Frank Ocean, Daniel Caesar, Pink Floyd, Rachmaninoff, Drake, Radiohead. </li>
-<li>Food: A non-exhaustive list of my favorite restaurants in Toronto includes Anh Dao, Koh Lipe, Fresca, Alfies, Bigway, Indian Biriyani house, HeyNoodles, HiBowl, The Old Spaghetti Factory. Always happy to take new recommendations ! </li>
-<li>Some cool blogs/websites that I really like or am reading currently:
-<ul>
-<li><a href="https://www.nytimes.com/2006/08/20/sports/playmagazine/20federer.html" target="_blank">NYT article on Roger Federer</a></li>
-<li><a href="https://surya.website/rling-qwen-to-paint-with-code" target="_blank">Teaching LLMs to Paint using RL</a></li>
-<li><a href="https://www.tinytpu.com/" target="_blank" >How TPUs work</a></li>
-<li><a href="https://www.makingsoftware.com/" target="_blank" >Software from literal first principles</a></li>
-<li><a href="https://github.com/kevinraymond/florilegium" target="_blank" >Add growing petals to your LaTeX documents</a></li>
-<li><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" >Visualizer for Transformers</a></li>
-</ul>
-</li>
-</ul>
-<p> </p>
+      /* Elevation (Restrained tactile lift only where structurally needed) */
+      --shadow-plate: 0 2px 12px rgba(24, 22, 20, 0.06);
+      --veil-opacity: 0.11;
+    }
+
+    :root[data-theme="dark"] {
+      --paper: #141311;
+      --paper-2: #1d1b18;
+      --surface: #22201c;
+      --surface-translucent: rgba(20, 19, 17, 0.88);
+      --ink: #eee8dc;
+      --ink-muted: #b8b0a2;
+      --rule: rgba(238, 232, 220, 0.16);
+      --rule-strong: rgba(238, 232, 220, 0.36);
+
+      --indigo: #8db7f5;
+      --indigo-soft: rgba(141, 183, 245, 0.12);
+      --sage: #8ec2a2;
+      --sage-soft: rgba(142, 194, 162, 0.12);
+      --vermilion: #eb8a78;
+      --vermilion-soft: rgba(235, 138, 120, 0.14);
+      --on-accent: #141311;
+
+      --shadow-plate: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --veil-opacity: 0.06;
+    }
+
+    /* =========================================================================
+       2. BASE LAYER & ACCESSIBILITY AFFORDANCES (R-32, R-39)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.65;
+      color: var(--ink);
+      background-color: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    /* Base cursor affordances (R-39) */
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type="checkbox"]:not(:disabled),
+    input[type="radio"]:not(:disabled),
+    input[type="range"]:not(:disabled),
+    [role="tab"]:not([aria-disabled="true"]) {
+      cursor: pointer;
+    }
+
+    button:disabled,
+    input:disabled,
+    select:disabled,
+    [aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: 0.48;
+    }
+
+    /* Distinct focus indicator (R-32) */
+    :focus-visible {
+      outline: 2px solid var(--vermilion);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: var(--indigo);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color 160ms ease, text-decoration-color 160ms ease, background-color 160ms ease;
+    }
+
+    a:hover {
+      color: var(--vermilion);
+      text-decoration-thickness: 2px;
+    }
+
+    a:active {
+      background-color: var(--vermilion-soft);
+    }
+
+    /* Skip link for keyboard navigation */
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -100px;
+      z-index: 200;
+      padding: 0.65rem 1rem;
+      background: var(--ink);
+      color: var(--paper);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+    }
+
+    .skip-link:focus {
+      top: 0.75rem;
+    }
+
+    /* Tactile Washi paper grain + graceful preservation of user's background.jpeg */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    .woodblock-photo-veil {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background-image: url('background.jpeg');
+      background-size: cover;
+      background-position: center;
+      opacity: var(--veil-opacity);
+      filter: saturate(0.85);
+    }
+
+    /* Shared layout container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    .mono-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================================
+       3. STICKY EDITORIAL HEADER (Single glassmorphic accent <= 1 element, R-10)
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--surface-translucent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 62px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 44px;
+      padding: 0.25rem 0;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark:hover {
+      color: var(--vermilion);
+    }
+
+    .seal-monogram {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--vermilion);
+      border-radius: var(--radius-sm);
+      color: var(--vermilion);
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.03em;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .primary-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.4rem 0.75rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+    }
+
+    .primary-nav a .nav-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--vermilion);
+    }
+
+    .primary-nav a:hover {
+      color: var(--vermilion);
+      background-color: var(--vermilion-soft);
+      border-color: var(--rule);
+    }
+
+    .header-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.45rem 0.85rem;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+    }
+
+    .header-btn:hover {
+      border-color: var(--vermilion);
+      background-color: var(--vermilion-soft);
+      color: var(--ink);
+    }
+
+    .header-btn:active {
+      transform: translateY(1px);
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    .reading-progress {
+      height: 2px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--vermilion);
+      transition: width 80ms linear;
+    }
+
+    /* =========================================================================
+       4. BUTTON SYSTEM (Sharp editorial plates, >= 44px touch targets)
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.6rem 1.15rem;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--rule-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--ink);
+      background-color: var(--paper-2);
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--vermilion);
+      border-color: var(--vermilion);
+      color: var(--on-accent);
+    }
+
+    .btn-accent {
+      background-color: var(--vermilion);
+      color: var(--on-accent);
+      border-color: var(--vermilion);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-quiet {
+      background-color: transparent;
+      border-color: var(--rule-strong);
+      font-weight: 500;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.9rem;
+    }
+
+    .btn-quiet[aria-pressed="true"] {
+      background-color: var(--sage-soft);
+      border-color: var(--sage);
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       5. FRONTISPIECE / HERO (Asymmetric Monograph Plate + Living Florilegium)
+       ========================================================================= */
+    .frontispiece {
+      padding: 3.5rem 0 4.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .frontispiece-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .colophon-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .frontispiece h1 {
+      font-size: clamp(3rem, 6.2vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.03;
+      margin-bottom: 1.4rem;
+    }
+
+    .welcome-line {
+      font-size: clamp(1.22rem, 2vw, 1.48rem);
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0 0 1.25rem;
+      max-width: 34ch;
+    }
+
+    .frontispiece-thread {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin: 0 0 2rem;
+      max-width: 48ch;
+      font-style: italic;
+    }
+
+    .frontispiece-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .frontispiece-coordinates {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .coord-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .coord-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vermilion);
+    }
+
+    .coord-value {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Florilegium Botanical Specimen Plate */
+    .specimen-frame {
+      margin: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      box-shadow: var(--shadow-plate);
+    }
+
+    .specimen-canvas-wrap {
+      position: relative;
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      overflow: hidden;
+    }
+
+    #florilegium-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 520 / 540;
+      cursor: crosshair;
+    }
+
+    .canvas-error-fallback {
+      display: none;
+      padding: 2rem;
+      text-align: center;
+      color: var(--ink-muted);
+      font-style: italic;
+      border: 1px dashed var(--rule-strong);
+      margin: 1rem;
+    }
+
+    .canvas-error-fallback.is-visible {
+      display: block;
+    }
+
+    .specimen-caption {
+      padding-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .specimen-caption-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .specimen-title {
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .specimen-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .specimen-controls .btn-quiet {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.84rem;
+    }
+
+    /* =========================================================================
+       6. SHARED SECTION HEADERS (Mathematical Treatise Motif: § 01..04)
+       ========================================================================= */
+    .section-block {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--vermilion);
+      font-weight: 700;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.45rem);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    /* =========================================================================
+       7. § 01 ABOUT ME (Edward Tufte Editorial Column + Live Marginalia)
+       ========================================================================= */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-essay {
+      max-width: 64ch;
+    }
+
+    .about-lead {
+      font-size: 1.24rem;
+      line-height: 1.62;
+      margin: 0 0 1.5rem;
+    }
+
+    .about-lead::first-letter {
+      float: left;
+      font-size: 3.7rem;
+      line-height: 0.84;
+      padding-right: 0.55rem;
+      padding-top: 0.15rem;
+      color: var(--vermilion);
+      font-weight: 700;
+    }
+
+    .about-essay p {
+      margin: 0 0 1.35rem;
+    }
+
+    .fn-ref {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      min-height: 28px;
+      padding: 0 0.25rem;
+      margin: 0 0.1rem;
+      vertical-align: super;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .fn-ref:hover {
+      background-color: var(--vermilion-soft);
+      border-color: var(--vermilion);
+    }
+
+    .marginalia {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding-top: 0.35rem;
+    }
+
+    .margin-note {
+      padding: 0.85rem 1rem;
+      border-left: 2px solid var(--rule-strong);
+      background-color: transparent;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      transition: border-color 200ms ease, background-color 200ms ease;
+    }
+
+    .margin-note.is-highlighted {
+      border-left-color: var(--vermilion);
+      background-color: var(--vermilion-soft);
+      color: var(--ink);
+    }
+
+    .margin-note-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      margin-right: 0.4rem;
+    }
+
+    .margin-note strong {
+      color: var(--ink);
+    }
+
+    /* =========================================================================
+       8. § 02 PROJECTS (Asymmetric Plates + Ruled Ledger + Interactive Apparatus)
+       ========================================================================= */
+    .projects-featured {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+      gap: 1.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .project-plate {
+      background-color: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      box-shadow: var(--shadow-plate);
+    }
+
+    .project-plate-secondary {
+      background-color: var(--paper-2);
+    }
+
+    .plate-eyebrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .project-plate h3 {
+      font-size: 1.45rem;
+      margin: 0.9rem 0 0.65rem;
+    }
+
+    .project-plate p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    .plate-metric {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.35rem 0.65rem;
+      border-left: 2px solid var(--vermilion);
+      background-color: var(--vermilion-soft);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .plate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Ruled Monograph Ledger for Projects 03..05 (Zero repetitive card grid!) */
+    .projects-ledger {
+      list-style: none;
+      margin: 0 0 3.5rem;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr) auto;
+      gap: 1.25rem;
+      align-items: start;
+      padding: 1.35rem 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 150ms ease;
+    }
+
+    .ledger-row:hover {
+      background-color: var(--surface);
+    }
+
+    .ledger-index {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--vermilion);
+      font-weight: 700;
+      padding-top: 0.25rem;
+    }
+
+    .ledger-body h3 {
+      font-size: 1.2rem;
+      margin: 0 0 0.35rem;
+    }
+
+    .ledger-body p {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    .ledger-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: flex-end;
+    }
+
+    /* =========================================================================
+       9. INTERACTIVE APPARATUS (Live Math & Engineering Plates)
+       ========================================================================= */
+    .apparatus {
+      background-color: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-plate);
+    }
+
+    .apparatus-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .apparatus-head h3 {
+      font-size: 1.5rem;
+      margin: 0;
+    }
+
+    .apparatus-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .apparatus-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .apparatus-tab {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background-color: transparent;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .apparatus-tab:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .apparatus-tab[aria-selected="true"] {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .plate-panel[hidden] {
+      display: none;
+    }
+
+    .plate-panel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    .plate-stage {
+      background-color: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+    }
+
+    #seam-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 448 / 264;
+      image-rendering: auto;
+    }
+
+    .plate-panel h4 {
+      font-size: 1.18rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .plate-desc {
+      margin: 0 0 1rem;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background-color: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+    }
+
+    .metric-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .control-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .live-status {
+      min-height: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--sage);
+    }
+
+    .live-status.is-working {
+      color: var(--vermilion);
+    }
+
+    /* Plate II: Autograd Graph & Sliders */
+    .autograd-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 700 / 265;
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .slider-field label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .slider-field input[type="range"] {
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      accent-color: var(--vermilion);
+    }
+
+    .loss-chart-wrap {
+      margin-top: 0.85rem;
+      padding: 0.65rem;
+      background-color: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+    }
+
+    .loss-chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 280 / 74;
+    }
+
+    /* Plate III: TyperCLI Monograph Proof Sheet */
+    .typer-proof-sheet {
+      background-color: var(--paper);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      padding: 1.35rem;
+      font-size: 1.18rem;
+      line-height: 1.8;
+      letter-spacing: 0.005em;
+      margin-bottom: 1rem;
+      overflow-wrap: break-word;
+      user-select: none;
+    }
+
+    .t-char {
+      color: var(--ink-muted);
+      opacity: 0.62;
+    }
+
+    .t-char.is-correct {
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    .t-char.is-wrong {
+      color: var(--vermilion);
+      background-color: var(--vermilion-soft);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      opacity: 1;
+    }
+
+    .t-char.is-current {
+      border-left: 2px solid var(--vermilion);
+      color: var(--ink);
+      opacity: 1;
+    }
+
+    .typer-input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .typer-input-row label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .typer-textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 0.75rem 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      resize: vertical;
+    }
+
+    .plate-footnote {
+      margin: 1rem 0 0;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--rule);
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* =========================================================================
+       10. § 03 INTERESTS (Commonplace Book + Toronto Table + Bibliography)
+       ========================================================================= */
+    .catalog-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--vermilion);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .filter-btn.ipr-toggle[aria-pressed="true"] {
+      background-color: var(--vermilion);
+      color: var(--on-accent);
+      border-color: var(--vermilion);
+    }
+
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 240px;
+      flex: 0 1 290px;
+    }
+
+    .search-field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.8rem;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      color: var(--ink);
+      background-color: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+    }
+
+    .catalog-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 2.75rem;
+      margin-bottom: 3rem;
+    }
+
+    .catalog-group h3 {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .catalog-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1rem;
+    }
+
+    .catalog-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      padding: 0.25rem 0;
+      border-bottom: 1px dotted var(--rule);
+      font-size: 0.98rem;
+    }
+
+    .catalog-item[hidden],
+    .catalog-group[hidden] {
+      display: none;
+    }
+
+    .ipr-stamp {
+      display: inline-block;
+      padding: 0.05rem 0.35rem;
+      border: 1px solid var(--vermilion);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      line-height: 1.3;
+      vertical-align: middle;
+    }
+
+    /* Empty state for search/filter (R-27) */
+    .empty-state {
+      padding: 2.25rem 1.5rem;
+      text-align: center;
+      background-color: var(--paper-2);
+      border: 1px dashed var(--rule-strong);
+      border-radius: var(--radius-sm);
+      margin-bottom: 3rem;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-state p {
+      margin: 0 0 1rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* Asymmetric Lower Salon: Toronto Table + Academic Bibliography */
+    .salon-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .toronto-folio {
+      background-color: var(--paper-2);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+    }
+
+    .toronto-folio h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .toronto-intro {
+      margin: 0 0 1rem;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .restaurant-list {
+      list-style: none;
+      margin: 0 0 1.25rem;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem 1rem;
+    }
+
+    .restaurant-list li {
+      font-size: 0.94rem;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .restaurant-list li.is-picked {
+      color: var(--vermilion);
+      font-weight: 700;
+      border-bottom-color: var(--vermilion);
+    }
+
+    .spot-picker-box {
+      padding: 0.9rem 1rem;
+      background-color: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+      min-height: 58px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .spot-picked-name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--vermilion);
+    }
+
+    /* Academic Bibliography */
+    .bibliography-folio h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .bibliography-intro {
+      margin: 0 0 1.1rem;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    .bib-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .bib-list li {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 0.65rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+
+    .bib-num {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--vermilion);
+      font-weight: 700;
+    }
+
+    .bib-title {
+      font-size: 1.04rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 0.15rem;
+    }
+
+    .bib-source {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       11. § 04 CORRESPONDENCE & FOOTER
+       ========================================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .email-card {
+      background-color: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-plate);
+    }
+
+    .email-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .email-formula {
+      display: block;
+      margin: 0.85rem 0 1.2rem;
+      padding: 0.8rem 1rem;
+      background-color: var(--paper-2);
+      border-left: 3px solid var(--indigo);
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .email-status {
+      margin: 0.85rem 0 0;
+      min-height: 1.4rem;
+      font-size: 0.9rem;
+      color: var(--sage);
+    }
+
+    .email-status.is-error {
+      color: var(--vermilion);
+    }
+
+    .contact-links-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--ink);
+    }
+
+    .contact-links-list li {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .contact-links-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      min-height: 54px;
+      padding: 0.85rem 0.4rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .contact-links-list a:hover {
+      background-color: var(--surface);
+      color: var(--vermilion);
+    }
+
+    .site-footer {
+      padding: 2.5rem 0 3.25rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* =========================================================================
+       12. RESPONSIVE BREAKPOINTS (R-03: Phone, Tablet, Desktop)
+       ========================================================================= */
+    @media (max-width: 960px) {
+      .frontispiece-grid,
+      .about-grid,
+      .projects-featured,
+      .plate-panel-grid,
+      .salon-split,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .marginalia {
+        border-top: 1px solid var(--rule);
+        padding-top: 1.25rem;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .primary-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 1.5rem 1.15rem;
+        background-color: var(--surface);
+        border-bottom: 1px solid var(--rule-strong);
+        box-shadow: var(--shadow-plate);
+      }
+
+      .primary-nav.is-open {
+        display: flex;
+      }
+
+      .primary-nav a {
+        padding: 0.65rem 0.5rem;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .catalog-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .ledger-row {
+        grid-template-columns: 42px minmax(0, 1fr);
+      }
+
+      .ledger-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        font-size: 17px;
+      }
+
+      .container {
+        padding: 0 1.05rem;
+      }
+
+      .frontispiece {
+        padding: 2.25rem 0 3rem;
+      }
+
+      .section-block {
+        padding: 3.25rem 0;
+      }
+
+      .slider-grid,
+      .restaurant-list {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .apparatus,
+      .project-plate,
+      .toronto-folio,
+      .email-card {
+        padding: 1.2rem;
+      }
+    }
+
+    /* =========================================================================
+       13. REDUCED MOTION COMPLIANCE (R-39)
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="woodblock-photo-veil" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =======================================================================
+       HEADER & PRIMARY NAVIGATION (4 real destinations, mobile drawer, theme toggle)
+       ======================================================================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand-mark" href="#top">
+        <span class="seal-monogram" aria-hidden="true">AJ</span>
+        <span>Aditya Jain</span>
+      </a>
+
+      <div class="header-right">
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+          <a href="#about"><span class="nav-idx" aria-hidden="true">01</span> About</a>
+          <a href="#projects"><span class="nav-idx" aria-hidden="true">02</span> Projects</a>
+          <a href="#interests"><span class="nav-idx" aria-hidden="true">03</span> Interests</a>
+          <a href="#contact"><span class="nav-idx" aria-hidden="true">04</span> Contact</a>
+        </nav>
+
+        <button type="button" id="theme-toggle" class="header-btn" aria-pressed="false">
+          <span id="theme-toggle-label">Sumi Night</span>
+        </button>
+
+        <button type="button" id="menu-toggle" class="header-btn menu-toggle" aria-expanded="false" aria-controls="primary-nav">
+          Menu
+        </button>
+      </div>
+    </div>
+    <div class="reading-progress" aria-hidden="true">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         FRONTISPIECE (Asymmetric Monograph Plate + Procedural Woodblock Florilegium)
+         ===================================================================== -->
+    <section class="frontispiece" aria-labelledby="page-title">
+      <div class="container frontispiece-grid">
+        <div class="frontispiece-copy">
+          <div class="colophon-kicker">
+            <span class="mono-meta">University of Toronto</span>
+            <span class="mono-meta" aria-hidden="true">/</span>
+            <span class="mono-meta">Engineering Science</span>
+            <span class="mono-meta" aria-hidden="true">/</span>
+            <span class="mono-meta">2nd Year</span>
+          </div>
+
+          <h1 id="page-title">Aditya Jain</h1>
+
+          <p class="welcome-line">
+            Welcome to my personal website. I'm Aditya, nice to meet you!
+          </p>
+
+          <p class="frontispiece-thread">
+            Interested in mathematics and how it is applied through machine learning to finance and language modelling, alongside building systems from scratch in Rust and C++.
+          </p>
+
+          <div class="frontispiece-actions">
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn" href="#apparatus">Open interactive apparatus</a>
+          </div>
+
+          <div class="frontispiece-coordinates">
+            <div class="coord-item">
+              <span class="coord-label">Location</span>
+              <span class="coord-value">Toronto, Ontario (43.6629° N, 79.3957° W)</span>
+            </div>
+            <div class="coord-item">
+              <span class="coord-label">Earlier</span>
+              <span class="coord-value">Newfoundland: Avalon Holographics &amp; Memorial University</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="specimen-frame">
+          <div class="specimen-canvas-wrap">
+            <canvas
+              id="florilegium-canvas"
+              width="520"
+              height="540"
+              role="img"
+              aria-label="Generative Japanese woodblock botanical illustration with sage leaves and coral blossoms. Click anywhere on the paper or use the controls below to plant a new stem."
+            ></canvas>
+            <div id="florilegium-fallback" class="canvas-error-fallback" role="status">
+              Botanical canvas preview is unavailable in this browser context.
+            </div>
+          </div>
+          <figcaption class="specimen-caption">
+            <div class="specimen-caption-top">
+              <span class="specimen-title">Fig. 0: Living Florilegium (inspired by woodblock print &amp; LaTeX petals)</span>
+              <span class="mono-meta" id="flora-stem-count">2 stems</span>
+            </div>
+            <div class="specimen-controls">
+              <button type="button" id="btn-plant" class="btn btn-quiet">Plant a stem</button>
+              <button type="button" id="btn-regrow" class="btn btn-quiet">Regrow specimen</button>
+              <button type="button" id="btn-pause-flora" class="btn btn-quiet" aria-pressed="false">Pause growth</button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         § 01 ABOUT ME (Tufte Editorial Essay + Live Interactive Marginalia)
+         ===================================================================== -->
+    <section id="about" class="section-block" aria-labelledby="heading-about">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="sec-num" aria-hidden="true">§ 01</span>
+            <h2 id="heading-about">About Me</h2>
+          </div>
+          <span class="mono-meta">Notes &amp; Marginalia</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-essay">
+            <p class="about-lead">
+              I'm a 2nd year student at the University of Toronto in Engineering Science, interested in Machine Learning, AI, Math, Statistics and Finance.<button type="button" class="fn-ref" data-note="note-1" aria-label="Highlight marginal note 1">[1]</button>
+            </p>
+
+            <p>
+              I'm broadly interested in mathematics and how it's applied through machine learning to finance and language modelling.
+            </p>
+
+            <p>
+              I enjoy building things from scratch and am currently diving deeper into LLM architecture (Sparse Attention), RL and low level programming in Rust and C++.<button type="button" class="fn-ref" data-note="note-2" aria-label="Highlight marginal note 2">[2]</button>
+            </p>
+
+            <p>
+              Before university, I interned at Avalon Holographics, did physics research at Memorial University and learnt how to scale startups and projects during an internship at the Co.Innovation Centre in Newfoundland.<button type="button" class="fn-ref" data-note="note-3" aria-label="Highlight marginal note 3">[3]</button>
+            </p>
+          </div>
+
+          <aside class="marginalia" aria-label="Marginal notes">
+            <div id="note-1" class="margin-note">
+              <span class="margin-note-num">[1]</span>
+              <strong>Academic track:</strong> Engineering Science at UofT, bridging theoretical mathematics and statistics with applied machine learning and quantitative finance.
+            </div>
+            <div id="note-2" class="margin-note">
+              <span class="margin-note-num">[2]</span>
+              <strong>Current technical focus:</strong> First-principles engineering across Sparse Attention in language models, reinforcement learning, and systems code in Rust and C++.
+            </div>
+            <div id="note-3" class="margin-note">
+              <span class="margin-note-num">[3]</span>
+              <strong>Before Toronto:</strong> Hands-on experience in Newfoundland across holography engineering (Avalon Holographics), university physics research (Memorial University), and venture scaling (Co.Innovation Centre).
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         § 02 PROJECTS (Asymmetric Feature Plates + Ledger + Interactive Apparatus)
+         ===================================================================== -->
+    <section id="projects" class="section-block" aria-labelledby="heading-projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="sec-num" aria-hidden="true">§ 02</span>
+            <h2 id="heading-projects">Projects</h2>
+          </div>
+          <span class="mono-meta">5 Builds + 3 Interactive Plates</span>
+        </div>
+
+        <!-- Asymmetric Lead Showcase Pair -->
+        <div class="projects-featured">
+          <article class="project-plate">
+            <div>
+              <div class="plate-eyebrow">
+                <span class="mono-meta">Plate 01 / Computer Vision</span>
+                <span class="mono-meta">ResNet-18</span>
+              </div>
+              <h3>
+                <a href="https://github.com/Aditya12340/Carver" target="_blank" rel="noopener noreferrer">Seam Carving for ResNet Training</a>
+              </h3>
+              <p>
+                Uses seam carving to train ResNet-18 on fewer pixels while staying within 0.8 percentage points of baseline accuracy.
+              </p>
+              <span class="plate-metric">Within 0.8 percentage points of baseline accuracy</span>
+            </div>
+            <div class="plate-actions">
+              <a class="btn btn-primary" href="https://github.com/Aditya12340/Carver" target="_blank" rel="noopener noreferrer">Read repository on GitHub</a>
+              <button type="button" class="btn btn-quiet jump-plate" data-target-tab="tab-seam">Try Seam Carving DP plate</button>
+            </div>
+          </article>
+
+          <article class="project-plate project-plate-secondary">
+            <div>
+              <div class="plate-eyebrow">
+                <span class="mono-meta">Plate 02 / Quantitative RL</span>
+                <span class="mono-meta">Order Book Sim</span>
+              </div>
+              <h3>
+                <a href="https://github.com/Aditya12340/-CR-AIDEN" target="_blank" rel="noopener noreferrer">AIDEN-Inspired RL Execution Agent</a>
+              </h3>
+              <p>
+                A PPO agent trained on a Bitcoin order book simulator that beats TWAP and VWAP on execution cost.
+              </p>
+              <span class="plate-metric">Outperforms TWAP and VWAP baselines on execution cost</span>
+            </div>
+            <div class="plate-actions">
+              <a class="btn" href="https://github.com/Aditya12340/-CR-AIDEN" target="_blank" rel="noopener noreferrer">Read repository on GitHub</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Secondary Monograph Ledger (Ruled rows, no copy-paste card grid) -->
+        <ol class="projects-ledger">
+          <li class="ledger-row">
+            <span class="ledger-index" aria-hidden="true">03</span>
+            <div class="ledger-body">
+              <h3>
+                <a href="https://github.com/Aditya12340/ML_Library" target="_blank" rel="noopener noreferrer">Native ML Library in C</a>
+              </h3>
+              <p>A from-scratch machine learning library with automatic differentiation that reaches 94.0% accuracy on MNIST.</p>
+            </div>
+            <div class="ledger-actions">
+              <button type="button" class="btn btn-quiet jump-plate" data-target-tab="tab-autograd">Try Autograd plate</button>
+              <a class="btn btn-quiet" href="https://github.com/Aditya12340/ML_Library" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </li>
+
+          <li class="ledger-row">
+            <span class="ledger-index" aria-hidden="true">04</span>
+            <div class="ledger-body">
+              <h3>
+                <a href="https://github.com/Aditya12340/UniRAG" target="_blank" rel="noopener noreferrer">UniRAG</a>
+              </h3>
+              <p>A fully local retrieval-augmented generation app for asking questions about your own documents, with cited answers.</p>
+            </div>
+            <div class="ledger-actions">
+              <a class="btn btn-quiet" href="https://github.com/Aditya12340/UniRAG" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </li>
+
+          <li class="ledger-row">
+            <span class="ledger-index" aria-hidden="true">05</span>
+            <div class="ledger-body">
+              <h3>
+                <a href="https://github.com/Aditya12340/TyperCLI" target="_blank" rel="noopener noreferrer">TyperCLI</a>
+              </h3>
+              <p>Monkeytype in your command line.</p>
+            </div>
+            <div class="ledger-actions">
+              <button type="button" class="btn btn-quiet jump-plate" data-target-tab="tab-typer">Try Typing proof</button>
+              <a class="btn btn-quiet" href="https://github.com/Aditya12340/TyperCLI" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </li>
+        </ol>
+
+        <!-- ===================================================================
+             INTERACTIVE APPARATUS (3 Working Client-Side Demonstrations)
+             =================================================================== -->
+        <div id="apparatus" class="apparatus">
+          <div class="apparatus-head">
+            <h3 id="heading-apparatus">Interactive Apparatus</h3>
+            <p class="apparatus-sub">Working client-side illustrations of core ideas from the projects above.</p>
+          </div>
+
+          <div class="apparatus-tabs" role="tablist" aria-label="Interactive engineering demonstrations">
+            <button type="button" role="tab" id="tab-seam" class="apparatus-tab" aria-selected="true" aria-controls="panel-seam">
+              Plate I: Seam Carving DP
+            </button>
+            <button type="button" role="tab" id="tab-autograd" class="apparatus-tab" aria-selected="false" aria-controls="panel-autograd" tabindex="-1">
+              Plate II: Autograd Backprop
+            </button>
+            <button type="button" role="tab" id="tab-typer" class="apparatus-tab" aria-selected="false" aria-controls="panel-typer" tabindex="-1">
+              Plate III: TyperCLI Proof
+            </button>
+          </div>
+
+          <!-- PLATE I: REAL SEAM CARVING DYNAMIC PROGRAMMING -->
+          <div id="panel-seam" class="plate-panel" role="tabpanel" aria-labelledby="tab-seam">
+            <div class="plate-panel-grid">
+              <div class="plate-stage">
+                <canvas
+                  id="seam-canvas"
+                  width="448"
+                  height="264"
+                  role="img"
+                  aria-label="Interactive dynamic programming seam carving visualization showing a woodblock landscape and the highlighted minimum-energy vertical seam."
+                ></canvas>
+                <div id="seam-fallback" class="canvas-error-fallback" role="status">
+                  2D canvas rendering is unavailable in this browser context.
+                </div>
+              </div>
+
+              <div>
+                <h4>Content-Aware Minimum-Energy Seam Removal</h4>
+                <p class="plate-desc">
+                  Computes real dual-gradient pixel energy and dynamic programming cumulative paths in your browser. The vermilion line marks the lowest-energy vertical path that dodges high-contrast subjects.
+                </p>
+
+                <div class="metrics-bar">
+                  <div class="metric-cell">
+                    <span class="metric-label">Width</span>
+                    <span class="metric-val" id="seam-width-val">224 / 224 px</span>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">Pixels Kept</span>
+                    <span class="metric-val" id="seam-pct-val">100.0%</span>
+                  </div>
+                  <div class="metric-cell">
+                    <span class="metric-label">Carved</span>
+                    <span class="metric-val" id="seam-count-val">0 seams</span>
+                  </div>
+                </div>
+
+                <div class="control-cluster">
+                  <button type="button" id="btn-carve-1" class="btn btn-primary">Carve 1 seam</button>
+                  <button type="button" id="btn-carve-20" class="btn">Carve 20 seams</button>
+                  <button type="button" id="btn-carve-stop" class="btn btn-quiet" disabled>Stop</button>
+                  <button type="button" id="btn-seam-energy" class="btn btn-quiet" aria-pressed="false">Show energy map</button>
+                  <button type="button" id="btn-seam-reset" class="btn btn-quiet">Reset image</button>
+                </div>
+
+                <div id="seam-status" class="live-status" aria-live="polite">
+                  Ready. Click "Carve 1 seam" or "Carve 20 seams" to run dynamic programming.
+                </div>
+              </div>
+            </div>
+            <p class="plate-footnote">
+              Illustrative browser DP demo of Avidan &amp; Shamir seam carving. Full ResNet-18 training code and results live in the Carver GitHub repository.
+            </p>
+          </div>
+
+          <!-- PLATE II: REAL REVERSE-MODE AUTOGRAD COMPUTATION GRAPH -->
+          <div id="panel-autograd" class="plate-panel" role="tabpanel" aria-labelledby="tab-autograd" hidden>
+            <div class="plate-panel-grid">
+              <div class="plate-stage">
+                <svg
+                  id="autograd-svg"
+                  class="autograd-svg"
+                  viewBox="0 0 700 265"
+                  width="700"
+                  height="265"
+                  role="img"
+                  aria-label="Live scalar computation graph showing forward activation values in indigo and reverse-mode partial derivative gradients in vermilion."
+                >
+                  <!-- Directed Graph Edges -->
+                  <g id="ag-edges" fill="none" stroke="var(--rule-strong)" stroke-width="1.5">
+                    <path id="edge-w1-p1" d="M 118 60 L 185 60" />
+                    <path id="edge-w2-p2" d="M 118 148 L 185 148" />
+                    <path id="edge-p1-s" d="M 285 60 C 315 60, 315 104, 340 104" />
+                    <path id="edge-p2-s" d="M 285 148 C 315 148, 315 104, 340 104" />
+                    <path id="edge-s-z" d="M 432 104 L 468 104" />
+                    <path id="edge-b-z" d="M 432 214 C 452 214, 452 124, 468 124" />
+                    <path id="edge-z-y" d="M 556 104 L 588 104" />
+                  </g>
+
+                  <!-- Node: w1 -->
+                  <g transform="translate(18, 28)">
+                    <rect width="100" height="64" rx="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" />
+                    <text x="10" y="18" fill="var(--ink)" font-family="var(--font-serif)" font-size="13" font-weight="700">w1 (x1=0.8)</text>
+                    <text id="ag-w1-v" x="10" y="38" fill="var(--indigo)" font-family="var(--font-mono)" font-size="11.5">val: 0.40</text>
+                    <text id="ag-w1-g" x="10" y="54" fill="var(--vermilion)" font-family="var(--font-mono)" font-size="11.5">grad: 0.00</text>
+                  </g>
+
+                  <!-- Node: w2 -->
+                  <g transform="translate(18, 116)">
+                    <rect width="100" height="64" rx="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" />
+                    <text x="10" y="18" fill="var(--ink)" font-family="var(--font-serif)" font-size="13" font-weight="700">w2 (x2=-0.5)</text>
+                    <text id="ag-w2-v" x="10" y="38" fill="var(--indigo)" font-family="var(--font-mono)" font-size="11.5">val: -0.90</text>
+                    <text id="ag-w2-g" x="10" y="54" fill="var(--vermilion)" font-family="var(--font-mono)" font-size="11.5">grad: 0.00</text>
+                  </g>
+
+                  <!-- Node: p1 = w1*x1 -->
+                  <g transform="translate(185, 28)">
+                    <rect width="100" height="64" rx="3" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                    <text x="10" y="18" fill="var(--ink)" font-family="var(--font-serif)" font-size="13" font-weight="700">p1 = w1·x1</text>
+                    <text id="ag-p1-v" x="10" y="38" fill="var(--indigo)" font-family="var(--font-mono)" font-size="11.5">val: 0.32</text>
+                    <text id="ag-p1-g" x="10" y="54" fill="var(--vermilion)" font-family="var(--font-mono)" font-size="11.5">grad: 0.00</text>
+                  </g>
+
+                  <!-- Node: p2 = w2*x2 -->
+                  <g transform="translate(185, 116)">
+                    <rect width="100" height="64" rx="3" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                    <text x="10" y="18" fill="var(--ink)" font-family="var(--font-serif)" font-size="13" font-weight="700">p2 = w2·x2</text>
+                    <text id="ag-p2-v" x="10" y="38" fill="var(--indigo)" font-family="var(--font-mono)" font-size="11.5">val: 0.45</text>
+                    <text id="ag-p2-g" x="10" y="54" fill="var(--vermilion)" font-family="var(--font-mono)" font-size="11.5">grad: 0.00</text>
+                  </g>
+
+                  <!-- Node: s = p1 + p2 -->
+                  <g transform="translate(340, 72)">
+                    <rect width="92" height="64" rx="3" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                    <text x="10" y="18" fill="var(--ink)" font-family="var(--font-serif)" font-size="13" font-weight="700">s = p1+p2</text>
+                    <text id="ag-s-v" x="10" y="38" fill="var(--indigo)" font-family="var(--font-mono)" font-size="11.5">val: 0.77</text>
+                    <text id="ag-s-g" x="10" y="54" fill="var(--vermilion)" font-family="var(--font-mono)" font-size="11.5">grad: 0.00</text>
+                  </g>
+
+                  <!-- Node: b -->
+                  <g transform="translate(340, 182)">
+                    <rect width="92" height="64" rx="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" />
+                    <text x="10" y="18" fill="var(--ink)" font-family="var(--font-serif)" font-size="13" font-weight="700">bias b</text>
+                    <text id="ag-b-v" x="10" y="38" fill="var(--indigo)" font-family="var(--font-mono)" font-size="11.5">val: 0.10</text>
+                    <text id="ag-b-g" x="10" y="54" fill="var(--vermilion)" font-family="var(--font-mono)" font-size="11.5">grad: 0.00</text>
+                  </g>
+
+                  <!-- Node: z = s + b -->
+                  <g transform="translate(468, 72)">
+                    <rect width="88" height="64" rx="3" fill="var(--paper-2)" stroke="var(--rule-strong)" stroke-width="1.2" />
+                    <text x="10" y="18" fill="var(--ink)" font-family="var(--font-serif)" font-size="13" font-weight="700">z = s + b</text>
+                    <text id="ag-z-v" x="10" y="38" fill="var(--indigo)" font-family="var(--font-mono)" font-size="11.5">val: 0.87</text>
+                    <text id="ag-z-g" x="10" y="54" fill="var(--vermilion)" font-family="var(--font-mono)" font-size="11.5">grad: 0.00</text>
+                  </g>
+
+                  <!-- Node: y = tanh(z) -->
+                  <g transform="translate(588, 72)">
+                    <rect width="96" height="64" rx="3" fill="var(--surface)" stroke="var(--vermilion)" stroke-width="1.6" />
+                    <text x="10" y="18" fill="var(--ink)" font-family="var(--font-serif)" font-size="13" font-weight="700">y = tanh(z)</text>
+                    <text id="ag-y-v" x="10" y="38" fill="var(--indigo)" font-family="var(--font-mono)" font-size="11.5">val: 0.70</text>
+                    <text id="ag-y-g" x="10" y="54" fill="var(--vermilion)" font-family="var(--font-mono)" font-size="11.5">grad: 0.00</text>
+                  </g>
+
+                  <!-- Target & Loss Legend -->
+                  <g transform="translate(468, 178)">
+                    <rect width="216" height="68" rx="3" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1" />
+                    <text x="12" y="21" fill="var(--ink)" font-family="var(--font-serif)" font-size="12.5" font-weight="700">Target y* = 0.750</text>
+                    <text id="ag-loss-text" x="12" y="40" fill="var(--vermilion)" font-family="var(--font-mono)" font-size="12" font-weight="700">Loss L = 0.0000</text>
+                    <text x="12" y="57" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10.5">L = 0.5 · (y - y*)^2</text>
+                  </g>
+                </svg>
+
+                <div class="loss-chart-wrap">
+                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.25rem;">
+                    <span class="mono-meta">Loss trajectory across descent steps</span>
+                    <span class="mono-meta" id="ag-step-count">Step 0</span>
+                  </div>
+                  <svg id="ag-loss-svg" class="loss-chart-svg" viewBox="0 0 280 74" width="280" height="74" role="img" aria-label="Sparkline chart of squared-error loss across gradient descent steps">
+                    <line x1="8" y1="64" x2="272" y2="64" stroke="var(--rule-strong)" stroke-width="1" />
+                    <polyline id="ag-loss-line" fill="none" stroke="var(--vermilion)" stroke-width="2" points="12,34" />
+                    <g id="ag-loss-dots"></g>
+                  </svg>
+                </div>
+              </div>
+
+              <div>
+                <h4>Reverse-Mode Automatic Differentiation</h4>
+                <p class="plate-desc">
+                  Adjust weights below to observe exact forward activations (indigo) and reverse-mode partial derivatives (vermilion), or run gradient descent steps to minimize squared error toward target y* = 0.75.
+                </p>
+
+                <div class="slider-grid">
+                  <div class="slider-field">
+                    <label for="slider-w1"><span>Weight w1</span><span id="lbl-w1">0.40</span></label>
+                    <input id="slider-w1" type="range" min="-2" max="2" step="0.05" value="0.40">
+                  </div>
+                  <div class="slider-field">
+                    <label for="slider-w2"><span>Weight w2</span><span id="lbl-w2">-0.90</span></label>
+                    <input id="slider-w2" type="range" min="-2" max="2" step="0.05" value="-0.90">
+                  </div>
+                  <div class="slider-field">
+                    <label for="slider-b"><span>Bias b</span><span id="lbl-b">0.10</span></label>
+                    <input id="slider-b" type="range" min="-1.5" max="1.5" step="0.05" value="0.10">
+                  </div>
+                  <div class="slider-field">
+                    <label for="slider-lr"><span>Learning rate</span><span id="lbl-lr">0.35</span></label>
+                    <input id="slider-lr" type="range" min="0.05" max="0.80" step="0.05" value="0.35">
+                  </div>
+                </div>
+
+                <div class="control-cluster">
+                  <button type="button" id="btn-sgd-1" class="btn btn-primary">Run 1 descent step</button>
+                  <button type="button" id="btn-sgd-10" class="btn">Run 10 steps</button>
+                  <button type="button" id="btn-sgd-rand" class="btn btn-quiet">Randomize</button>
+                  <button type="button" id="btn-sgd-reset" class="btn btn-quiet">Reset</button>
+                </div>
+
+                <div id="ag-status" class="live-status" aria-live="polite">
+                  Exact analytical gradients computed via chain rule.
+                </div>
+              </div>
+            </div>
+            <p class="plate-footnote">
+              Scalar autograd illustration inspired by the from-scratch C machine learning library (94.0% MNIST accuracy in the GitHub repository).
+            </p>
+          </div>
+
+          <!-- PLATE III: TYPERCLI TYPESETTING PROOF -->
+          <div id="panel-typer" class="plate-panel" role="tabpanel" aria-labelledby="tab-typer" hidden>
+            <div class="metrics-bar">
+              <div class="metric-cell">
+                <span class="metric-label">Speed</span>
+                <span class="metric-val" id="typer-wpm">0 WPM</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">Accuracy</span>
+                <span class="metric-val" id="typer-acc">100%</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">Progress</span>
+                <span class="metric-val" id="typer-prog">0 / 0 chars</span>
+              </div>
+            </div>
+
+            <div id="typer-display" class="typer-proof-sheet" aria-hidden="true"></div>
+
+            <div class="typer-input-row">
+              <label for="typer-input">Type the passage shown above (timer begins on your first keystroke)</label>
+              <textarea
+                id="typer-input"
+                class="typer-textarea"
+                spellcheck="false"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                placeholder="Start typing the passage here..."
+              ></textarea>
+            </div>
+
+            <div class="control-cluster">
+              <button type="button" class="btn btn-quiet passage-btn" data-passage="0" aria-pressed="true">Passage I: First Principles</button>
+              <button type="button" class="btn btn-quiet passage-btn" data-passage="1" aria-pressed="false">Passage II: Precision</button>
+              <button type="button" class="btn btn-quiet passage-btn" data-passage="2" aria-pressed="false">Passage III: Order &amp; Noise</button>
+              <button type="button" id="btn-typer-reset" class="btn">Reset test</button>
+            </div>
+
+            <div id="typer-status" class="live-status" aria-live="polite">
+              Select the text box above and begin typing.
+            </div>
+
+            <p class="plate-footnote">
+              Paper typesetting companion inspired by TyperCLI (Monkeytype in your command line).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         § 03 INTERESTS OUTSIDE OF SCHOOL (Commonplace Book + Toronto Table + Bib)
+         ===================================================================== -->
+    <section id="interests" class="section-block" aria-labelledby="heading-interests">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="sec-num" aria-hidden="true">§ 03</span>
+            <h2 id="heading-interests">My Interests Outside of School</h2>
+          </div>
+          <span class="mono-meta">Commonplace Book &amp; Reading Shelf</span>
+        </div>
+
+        <!-- Live Filter & Search Controls -->
+        <div class="catalog-toolbar">
+          <div class="filter-group" role="group" aria-label="Filter interests by category">
+            <button type="button" class="filter-btn cat-filter" data-cat="all" aria-pressed="true">All (30)</button>
+            <button type="button" class="filter-btn cat-filter" data-cat="movies" aria-pressed="false">Movies (6)</button>
+            <button type="button" class="filter-btn cat-filter" data-cat="books" aria-pressed="false">Books (8)</button>
+            <button type="button" class="filter-btn cat-filter" data-cat="shows" aria-pressed="false">Shows (8)</button>
+            <button type="button" class="filter-btn cat-filter" data-cat="music" aria-pressed="false">Music (8)</button>
+            <button type="button" id="btn-ipr-only" class="filter-btn ipr-toggle" aria-pressed="false">In Progress (IPR)</button>
+          </div>
+
+          <div class="search-field">
+            <label for="interest-search">Search titles or artists</label>
+            <input id="interest-search" class="search-input" type="search" placeholder="e.g. Rachmaninoff, East of Eden...">
+          </div>
+        </div>
+
+        <!-- Semantic Catalog (All 30 items directly in HTML, progressively filtered by JS) -->
+        <div id="catalog-columns" class="catalog-columns">
+          <div class="catalog-group" data-group="movies">
+            <h3><span>Movies</span> <span class="mono-meta" data-count-for="movies">6</span></h3>
+            <ul class="catalog-list">
+              <li class="catalog-item" data-cat="movies" data-ipr="false">Good Will Hunting</li>
+              <li class="catalog-item" data-cat="movies" data-ipr="false">Oppenheimer</li>
+              <li class="catalog-item" data-cat="movies" data-ipr="false">Inglourious Basterds</li>
+              <li class="catalog-item" data-cat="movies" data-ipr="false">The Grand Budapest Hotel</li>
+              <li class="catalog-item" data-cat="movies" data-ipr="false">The Odyssey</li>
+              <li class="catalog-item" data-cat="movies" data-ipr="false">12 Angry Men</li>
+            </ul>
+          </div>
+
+          <div class="catalog-group" data-group="books">
+            <h3><span>Books</span> <span class="mono-meta" data-count-for="books">8</span></h3>
+            <ul class="catalog-list">
+              <li class="catalog-item" data-cat="books" data-ipr="false">Project Hail Mary</li>
+              <li class="catalog-item" data-cat="books" data-ipr="false">Red Rising</li>
+              <li class="catalog-item" data-cat="books" data-ipr="true">Chip War <span class="ipr-stamp" title="In Progress">IPR</span></li>
+              <li class="catalog-item" data-cat="books" data-ipr="false">To Kill a Mockingbird</li>
+              <li class="catalog-item" data-cat="books" data-ipr="false">Animal Farm</li>
+              <li class="catalog-item" data-cat="books" data-ipr="false">Crime and Punishment</li>
+              <li class="catalog-item" data-cat="books" data-ipr="false">The Remains of the Day</li>
+              <li class="catalog-item" data-cat="books" data-ipr="true">East of Eden <span class="ipr-stamp" title="In Progress">IPR</span></li>
+            </ul>
+          </div>
+
+          <div class="catalog-group" data-group="shows">
+            <h3><span>Shows</span> <span class="mono-meta" data-count-for="shows">8</span></h3>
+            <ul class="catalog-list">
+              <li class="catalog-item" data-cat="shows" data-ipr="false">The Office</li>
+              <li class="catalog-item" data-cat="shows" data-ipr="false">Parks and Recreation</li>
+              <li class="catalog-item" data-cat="shows" data-ipr="false">Attack on Titan</li>
+              <li class="catalog-item" data-cat="shows" data-ipr="false">Downton Abbey</li>
+              <li class="catalog-item" data-cat="shows" data-ipr="true">Breaking Bad <span class="ipr-stamp" title="In Progress">IPR</span></li>
+              <li class="catalog-item" data-cat="shows" data-ipr="false">Chernobyl</li>
+              <li class="catalog-item" data-cat="shows" data-ipr="false">Jujutsu Kaisen</li>
+              <li class="catalog-item" data-cat="shows" data-ipr="true">Succession <span class="ipr-stamp" title="In Progress">IPR</span></li>
+            </ul>
+          </div>
+
+          <div class="catalog-group" data-group="music">
+            <h3><span>Music</span> <span class="mono-meta" data-count-for="music">8</span></h3>
+            <ul class="catalog-list">
+              <li class="catalog-item" data-cat="music" data-ipr="false">Olivia Dean</li>
+              <li class="catalog-item" data-cat="music" data-ipr="false">Steve Lacy</li>
+              <li class="catalog-item" data-cat="music" data-ipr="false">Frank Ocean</li>
+              <li class="catalog-item" data-cat="music" data-ipr="false">Daniel Caesar</li>
+              <li class="catalog-item" data-cat="music" data-ipr="false">Pink Floyd</li>
+              <li class="catalog-item" data-cat="music" data-ipr="false">Rachmaninoff</li>
+              <li class="catalog-item" data-cat="music" data-ipr="false">Drake</li>
+              <li class="catalog-item" data-cat="music" data-ipr="false">Radiohead</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Explicit Empty State (R-27) -->
+        <div id="interest-empty" class="empty-state" role="status" hidden>
+          <p id="interest-empty-msg">No entries in the catalog match your current filter.</p>
+          <button type="button" id="btn-clear-filters" class="btn">Clear all filters</button>
+        </div>
+
+        <!-- Asymmetric Lower Split: Toronto Food Table + Academic Reading Bibliography -->
+        <div class="salon-split">
+          <div class="toronto-folio">
+            <h3>Toronto Table</h3>
+            <p class="toronto-intro">
+              A non-exhaustive list of my favorite restaurants in Toronto. Always happy to take new recommendations!
+            </p>
+
+            <ul id="restaurant-list" class="restaurant-list">
+              <li>Anh Dao</li>
+              <li>Koh Lipe</li>
+              <li>Fresca</li>
+              <li>Alfies</li>
+              <li>Bigway</li>
+              <li>Indian Biriyani house</li>
+              <li>HeyNoodles</li>
+              <li>HiBowl</li>
+              <li>The Old Spaghetti Factory</li>
+            </ul>
+
+            <div class="spot-picker-box" aria-live="polite">
+              <span class="mono-meta">Tonight's suggestion</span>
+              <span id="picked-spot-name" class="spot-picked-name">Press the button below to draw a Toronto spot.</span>
+            </div>
+
+            <div class="control-cluster" style="margin-bottom:0;">
+              <button type="button" id="btn-pick-spot" class="btn btn-accent">Pick a Toronto spot</button>
+              <a class="btn btn-quiet" href="#contact">Send a recommendation</a>
+            </div>
+          </div>
+
+          <div class="bibliography-folio">
+            <h3>Cool Blogs &amp; Websites</h3>
+            <p class="bibliography-intro">
+              Essays, technical explainers, and small internet corners that I really like or am reading currently.
+            </p>
+
+            <ol class="bib-list">
+              <li>
+                <span class="bib-num">[1]</span>
+                <div>
+                  <a class="bib-title" href="https://www.nytimes.com/2006/08/20/sports/playmagazine/20federer.html" target="_blank" rel="noopener noreferrer">NYT article on Roger Federer</a>
+                  <span class="bib-source">nytimes.com</span>
+                </div>
+              </li>
+              <li>
+                <span class="bib-num">[2]</span>
+                <div>
+                  <a class="bib-title" href="https://surya.website/rling-qwen-to-paint-with-code" target="_blank" rel="noopener noreferrer">Teaching LLMs to Paint using RL</a>
+                  <span class="bib-source">surya.website</span>
+                </div>
+              </li>
+              <li>
+                <span class="bib-num">[3]</span>
+                <div>
+                  <a class="bib-title" href="https://www.tinytpu.com/" target="_blank" rel="noopener noreferrer">How TPUs work</a>
+                  <span class="bib-source">tinytpu.com</span>
+                </div>
+              </li>
+              <li>
+                <span class="bib-num">[4]</span>
+                <div>
+                  <a class="bib-title" href="https://www.makingsoftware.com/" target="_blank" rel="noopener noreferrer">Software from literal first principles</a>
+                  <span class="bib-source">makingsoftware.com</span>
+                </div>
+              </li>
+              <li>
+                <span class="bib-num">[5]</span>
+                <div>
+                  <a class="bib-title" href="https://github.com/kevinraymond/florilegium" target="_blank" rel="noopener noreferrer">Add growing petals to your LaTeX documents</a>
+                  <span class="bib-source">github.com/kevinraymond/florilegium</span>
+                </div>
+              </li>
+              <li>
+                <span class="bib-num">[6]</span>
+                <div>
+                  <a class="bib-title" href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener noreferrer">Visualizer for Transformers</a>
+                  <span class="bib-source">jalammar.github.io</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         § 04 CONTACT (Anti-Scraper Email Assembler + Real Profiles)
+         ===================================================================== -->
+    <section id="contact" class="section-block" aria-labelledby="heading-contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-left">
+            <span class="sec-num" aria-hidden="true">§ 04</span>
+            <h2 id="heading-contact">Contact</h2>
+          </div>
+          <span class="mono-meta">Correspondence</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="email-card">
+            <h3>Email</h3>
+            <p style="margin:0; color:var(--ink-muted);">
+              Kept in formula form against scrapers. Reveal and copy it in one click, or open it directly in your mail client.
+            </p>
+            <code id="email-display" class="email-formula">[firstname + "aa"].[lastname]@mail.utoronto.ca</code>
+
+            <div class="control-cluster" style="margin-bottom:0;">
+              <button type="button" id="btn-reveal-email" class="btn btn-primary">Reveal and copy email</button>
+              <button type="button" id="btn-open-mail" class="btn">Open mail client</button>
+            </div>
+            <p id="email-status" class="email-status" aria-live="polite"></p>
+          </div>
+
+          <div>
+            <ul class="contact-links-list">
+              <li>
+                <a href="https://github.com/Aditya12340" target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <span class="mono-meta">github.com/Aditya12340</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/aditya-jain2026" target="_blank" rel="noopener noreferrer">
+                  <span>LinkedIn</span>
+                  <span class="mono-meta">in/aditya-jain2026</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Aditya Jain. Typeset in Computer Modern Serif.</span>
+      <a href="#top">Return to top</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var prefersReducedMotion = function () {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      };
+
+      var isDarkTheme = function () {
+        return document.documentElement.getAttribute('data-theme') === 'dark';
+      };
+
+      /* =====================================================================
+         1. THEME TOGGLE (Daylight Washi Paper <-> Sumi Night) & READING BAR
+         ===================================================================== */
+      var themeToggleBtn = document.getElementById('theme-toggle');
+      var themeToggleLabel = document.getElementById('theme-toggle-label');
+      var progressBar = document.getElementById('reading-progress-bar');
+
+      var onThemeChangedCallbacks = [];
+
+      function syncThemeUI() {
+        var dark = isDarkTheme();
+        themeToggleBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        themeToggleLabel.textContent = dark ? 'Daylight Paper' : 'Sumi Night';
+      }
+
+      syncThemeUI();
+
+      themeToggleBtn.addEventListener('click', function () {
+        var next = isDarkTheme() ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+          localStorage.setItem('aditya-monograph-theme', next);
+        } catch (e) {
+          /* Ignore storage errors */
+        }
+        syncThemeUI();
+        onThemeChangedCallbacks.forEach(function (fn) { fn(); });
+      });
+
+      function updateReadingProgress() {
+        var doc = document.documentElement;
+        var maxScroll = doc.scrollHeight - window.innerHeight;
+        if (maxScroll <= 0) {
+          progressBar.style.width = '0%';
+          return;
+        }
+        var pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+        progressBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+      window.addEventListener('resize', updateReadingProgress, { passive: true });
+      updateReadingProgress();
+
+      /* =====================================================================
+         2. MOBILE MENU DRAWER (Accessible Escape + focus return)
+         ===================================================================== */
+      var menuToggleBtn = document.getElementById('menu-toggle');
+      var primaryNav = document.getElementById('primary-nav');
+
+      function setMenuOpen(open) {
+        primaryNav.classList.toggle('is-open', open);
+        menuToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggleBtn.textContent = open ? 'Close' : 'Menu';
+      }
+
+      menuToggleBtn.addEventListener('click', function () {
+        var isOpen = primaryNav.classList.contains('is-open');
+        setMenuOpen(!isOpen);
+      });
+
+      primaryNav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+          setMenuOpen(false);
+          menuToggleBtn.focus();
+        }
+      });
+
+      /* =====================================================================
+         3. ABOUT ME INTERACTIVE MARGINALIA CROSS-REFERENCES
+         ===================================================================== */
+      var fnButtons = document.querySelectorAll('.fn-ref');
+      var marginNotes = document.querySelectorAll('.margin-note');
+
+      fnButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-note');
+          marginNotes.forEach(function (n) { n.classList.remove('is-highlighted'); });
+          var target = document.getElementById(targetId);
+          if (target) {
+            target.classList.add('is-highlighted');
+            if (window.innerWidth <= 960) {
+              target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+            }
+          }
+        });
+      });
+
+      /* =====================================================================
+         4. PROCEDURAL JAPANESE WOODBLOCK FLORILEGIUM CANVAS
+         Inspired directly by Aditya's woodblock print & Florilegium LaTeX link.
+         Animation completes in ~2.3 seconds (< 5s), halts RAF at rest, supports
+         Pause/Resume, and renders statically in 1 frame under reduced motion.
+         ===================================================================== */
+      (function initFlorilegium() {
+        var canvas = document.getElementById('florilegium-canvas');
+        var fallback = document.getElementById('florilegium-fallback');
+        var countEl = document.getElementById('flora-stem-count');
+        var btnPlant = document.getElementById('btn-plant');
+        var btnRegrow = document.getElementById('btn-regrow');
+        var btnPause = document.getElementById('btn-pause-flora');
+
+        var ctx;
+        try {
+          ctx = canvas.getContext('2d');
+        } catch (e) {
+          ctx = null;
+        }
+
+        if (!ctx) {
+          canvas.style.display = 'none';
+          fallback.classList.add('is-visible');
+          btnPlant.disabled = true;
+          btnRegrow.disabled = true;
+          btnPause.disabled = true;
+          return;
+        }
+
+        var W = 520;
+        var H = 540;
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+
+        var stems = [];
+        var paused = false;
+        var rafId = null;
+        var lastTimestamp = 0;
+
+        function rand(min, max) {
+          return min + Math.random() * (max - min);
+        }
+
+        function easeOutCubic(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+
+        function getPalette() {
+          if (isDarkTheme()) {
+            return {
+              paper: '#171512',
+              frameInk: 'rgba(238, 232, 220, 0.14)',
+              stemInk: 'rgba(164, 189, 173, 0.72)',
+              leafFill: 'rgba(126, 166, 141, 0.30)',
+              leafStroke: 'rgba(182, 210, 192, 0.45)',
+              leafVein: 'rgba(23, 21, 18, 0.55)',
+              petalOuter: '#d98470',
+              petalInner: '#3b2c26',
+              petalStroke: 'rgba(238, 220, 210, 0.44)',
+              stamen: '#d8c58a',
+              calyx: '#7da188',
+              seal: '#eb8a78'
+            };
+          }
+          return {
+            paper: '#f7f2e8',
+            frameInk: 'rgba(24, 22, 20, 0.11)',
+            stemInk: 'rgba(54, 66, 58, 0.76)',
+            leafFill: 'rgba(72, 94, 80, 0.30)',
+            leafStroke: 'rgba(42, 54, 46, 0.42)',
+            leafVein: 'rgba(247, 242, 232, 0.78)',
+            petalOuter: '#e39884',
+            petalInner: '#f9efe6',
+            petalStroke: 'rgba(74, 54, 48, 0.40)',
+            stamen: '#b08e3e',
+            calyx: '#5a7360',
+            seal: '#962f20'
+          };
+        }
+
+        function sampleCubic(p0, p1, p2, p3, t) {
+          var mt = 1 - t;
+          var x = mt * mt * mt * p0.x + 3 * mt * mt * t * p1.x + 3 * mt * t * t * p2.x + t * t * t * p3.x;
+          var y = mt * mt * mt * p0.y + 3 * mt * mt * t * p1.y + 3 * mt * t * t * p2.y + t * t * t * p3.y;
+          var dx = 3 * mt * mt * (p1.x - p0.x) + 6 * mt * t * (p2.x - p1.x) + 3 * t * t * (p3.x - p2.x);
+          var dy = 3 * mt * mt * (p1.y - p0.y) + 6 * mt * t * (p2.y - p1.y) + 3 * t * t * (p3.y - p2.y);
+          return { x: x, y: y, angle: Math.atan2(dy, dx) };
+        }
+
+        function createStem(targetX, targetY) {
+          var baseX = Math.max(70, Math.min(W - 70, targetX + rand(-110, 110)));
+          var baseY = H + 12;
+          var p0 = { x: baseX, y: baseY };
+          var p3 = { x: targetX, y: targetY };
+          var midY = baseY - (baseY - targetY) * rand(0.45, 0.65);
+          var sway = rand(-95, 95);
+          var p1 = { x: baseX + sway * 0.55, y: baseY - (baseY - targetY) * 0.28 };
+          var p2 = { x: targetX - sway * 0.45, y: midY };
+
+          var leaves = [];
+          var leafCount = Math.floor(rand(5, 8));
+          for (var i = 0; i < leafCount; i++) {
+            var lt = 0.22 + (i / leafCount) * 0.64 + rand(-0.03, 0.03);
+            var side = i % 2 === 0 ? -1 : 1;
+            leaves.push({
+              t: Math.min(0.88, Math.max(0.18, lt)),
+              side: side,
+              tilt: side * rand(0.55, 1.05),
+              size: rand(34, 58)
+            });
+          }
+
+          /* Secondary twig offshoot */
+          var branchT = rand(0.42, 0.58);
+          var bOrigin = sampleCubic(p0, p1, p2, p3, branchT);
+          var bDir = bOrigin.x > W * 0.5 ? -1 : 1;
+          var bLen = rand(85, 135);
+          var bp3 = {
+            x: Math.max(55, Math.min(W - 55, bOrigin.x + bDir * bLen * rand(0.65, 1.0))),
+            y: Math.max(75, bOrigin.y - bLen * rand(0.55, 0.95))
+          };
+          var bp1 = { x: bOrigin.x + bDir * bLen * 0.3, y: bOrigin.y - bLen * 0.12 };
+          var bp2 = { x: bp3.x - bDir * bLen * 0.15, y: bp3.y + bLen * 0.25 };
+
+          var blossoms = [
+            { onBranch: false, t: 1.0, radius: rand(34, 46), rot: rand(0, Math.PI * 2), delay: 0.72 },
+            { onBranch: true, t: 1.0, radius: rand(26, 36), rot: rand(0, Math.PI * 2), delay: 0.78 }
+          ];
+          if (Math.random() > 0.3) {
+            blossoms.push({ onBranch: false, t: rand(0.68, 0.82), radius: rand(22, 30), rot: rand(0, Math.PI * 2), delay: 0.65 });
+          }
+
+          return {
+            p0: p0, p1: p1, p2: p2, p3: p3,
+            branchT: branchT,
+            bp0: bOrigin, bp1: bp1, bp2: bp2, bp3: bp3,
+            leaves: leaves,
+            blossoms: blossoms,
+            baseWidth: rand(4.2, 5.8),
+            progress: prefersReducedMotion() ? 1 : 0,
+            duration: 2250
+          };
+        }
+
+        function drawLeaf(x, y, angle, size, scale, pal) {
+          if (scale <= 0.02) return;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.scale(scale, scale);
+
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.bezierCurveTo(size * 0.28, -size * 0.42, size * 0.78, -size * 0.34, size, 0);
+          ctx.bezierCurveTo(size * 0.74, size * 0.36, size * 0.26, size * 0.40, 0, 0);
+          ctx.closePath();
+
+          ctx.fillStyle = pal.leafFill;
+          ctx.fill();
+          ctx.strokeStyle = pal.leafStroke;
+          ctx.lineWidth = 1.05;
+          ctx.stroke();
+
+          /* Ukiyo-e carved paper negative-space midrib */
+          ctx.beginPath();
+          ctx.moveTo(size * 0.08, 0);
+          ctx.quadraticCurveTo(size * 0.48, -size * 0.03, size * 0.86, 0);
+          ctx.strokeStyle = pal.leafVein;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        function drawBlossom(x, y, radius, rot, open, pal) {
+          if (open <= 0.02) return;
+          var s = easeOutCubic(open);
+          var r = radius * s;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+
+          /* 5 layered coral-peach woodblock petals */
+          for (var p = 0; p < 5; p++) {
+            ctx.save();
+            ctx.rotate((p * Math.PI * 2) / 5);
+
+            var grad = ctx.createRadialGradient(0, -r * 0.15, r * 0.08, 0, -r * 0.55, r * 0.95);
+            grad.addColorStop(0, pal.petalInner);
+            grad.addColorStop(0.55, pal.petalOuter);
+            grad.addColorStop(1, pal.petalOuter);
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.bezierCurveTo(-r * 0.48, -r * 0.32, -r * 0.54, -r * 0.96, -r * 0.08, -r * 1.02);
+            ctx.quadraticCurveTo(0, -r * 0.92, r * 0.08, -r * 1.02);
+            ctx.bezierCurveTo(r * 0.54, -r * 0.96, r * 0.48, -r * 0.32, 0, 0);
+            ctx.closePath();
+
+            ctx.globalAlpha = 0.88;
+            ctx.fillStyle = grad;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = pal.petalStroke;
+            ctx.lineWidth = 0.95;
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          /* Soft botanical calyx center + stamen dots */
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+          ctx.fillStyle = pal.calyx;
+          ctx.globalAlpha = 0.72;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          for (var d = 0; d < 7; d++) {
+            var a = (d * Math.PI * 2) / 7;
+            var dist = r * 0.15;
+            ctx.beginPath();
+            ctx.arc(Math.cos(a) * dist, Math.sin(a) * dist, Math.max(1.2, r * 0.045), 0, Math.PI * 2);
+            ctx.fillStyle = pal.stamen;
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        function drawCurveSegment(p0, p1, p2, p3, maxT, baseW, pal) {
+          if (maxT <= 0.01) return;
+          var steps = 36;
+          var limit = Math.max(1, Math.floor(steps * maxT));
+          var prev = sampleCubic(p0, p1, p2, p3, 0);
+          ctx.strokeStyle = pal.stemInk;
+          ctx.lineCap = 'round';
+          for (var i = 1; i <= limit; i++) {
+            var t = (i / steps);
+            var cur = sampleCubic(p0, p1, p2, p3, t);
+            ctx.beginPath();
+            ctx.moveTo(prev.x, prev.y);
+            ctx.lineTo(cur.x, cur.y);
+            ctx.lineWidth = Math.max(1.1, baseW * (1 - t * 0.68));
+            ctx.stroke();
+            prev = cur;
+          }
+        }
+
+        function drawColophonSeal(pal) {
+          ctx.save();
+          var x = 22;
+          var y = H - 56;
+          ctx.strokeStyle = pal.seal;
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(x, y, 32, 32);
+          ctx.lineWidth = 0.75;
+          ctx.strokeRect(x + 3, y + 3, 26, 26);
+
+          ctx.fillStyle = pal.seal;
+          ctx.font = '700 11px "Computer Modern Serif", Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('AJ', x + 16, y + 17);
+          ctx.restore();
+        }
+
+        function renderScene() {
+          var pal = getPalette();
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+          ctx.fillStyle = pal.paper;
+          ctx.fillRect(0, 0, W, H);
+
+          /* Subtle hairline registration margin frame like a woodblock print proof */
+          ctx.strokeStyle = pal.frameInk;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(12, 12, W - 24, H - 24);
+
+          stems.forEach(function (st) {
+            var mainT = Math.min(1, easeOutCubic(Math.min(1, st.progress / 0.82)));
+            drawCurveSegment(st.p0, st.p1, st.p2, st.p3, mainT, st.baseWidth, pal);
+
+            /* Sub-branch */
+            if (mainT > st.branchT) {
+              var subT = Math.min(1, (mainT - st.branchT) / (1 - st.branchT));
+              drawCurveSegment(st.bp0, st.bp1, st.bp2, st.bp3, subT, st.baseWidth * 0.58, pal);
+            }
+
+            /* Leaves */
+            st.leaves.forEach(function (lf) {
+              if (mainT > lf.t) {
+                var grow = Math.min(1, (mainT - lf.t) / 0.22);
+                var pt = sampleCubic(st.p0, st.p1, st.p2, st.p3, lf.t);
+                drawLeaf(pt.x, pt.y, pt.angle + lf.tilt, lf.size, easeOutCubic(grow), pal);
+              }
+            });
+
+            /* Blossoms */
+            st.blossoms.forEach(function (bl) {
+              if (st.progress > bl.delay) {
+                var open = Math.min(1, (st.progress - bl.delay) / (1 - bl.delay));
+                var pt = bl.onBranch
+                  ? sampleCubic(st.bp0, st.bp1, st.bp2, st.bp3, bl.t)
+                  : sampleCubic(st.p0, st.p1, st.p2, st.p3, bl.t);
+                drawBlossom(pt.x, pt.y, bl.radius, bl.rot, open, pal);
+              }
+            });
+          });
+
+          drawColophonSeal(pal);
+        }
+
+        function updateStemCount() {
+          countEl.textContent = stems.length + (stems.length === 1 ? ' stem' : ' stems');
+        }
+
+        function tick(ts) {
+          if (paused) {
+            rafId = null;
+            return;
+          }
+          if (!lastTimestamp) lastTimestamp = ts;
+          var dt = Math.min(64, ts - lastTimestamp);
+          lastTimestamp = ts;
+
+          var stillGrowing = false;
+          stems.forEach(function (st) {
+            if (st.progress < 1) {
+              st.progress = Math.min(1, st.progress + dt / st.duration);
+              if (st.progress < 1) stillGrowing = true;
+            }
+          });
+
+          renderScene();
+
+          if (stillGrowing) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            rafId = null;
+            lastTimestamp = 0;
+          }
+        }
+
+        function kickAnimation() {
+          if (prefersReducedMotion()) {
+            stems.forEach(function (s) { s.progress = 1; });
+            renderScene();
+            return;
+          }
+          if (!paused && !rafId) {
+            lastTimestamp = 0;
+            rafId = requestAnimationFrame(tick);
+          } else {
+            renderScene();
+          }
+        }
+
+        function seedInitial() {
+          stems = [
+            createStem(220, 140),
+            createStem(355, 225)
+          ];
+          updateStemCount();
+          kickAnimation();
+        }
+
+        function plantAt(x, y) {
+          if (stems.length >= 7) {
+            stems.shift();
+          }
+          stems.push(createStem(x, y));
+          updateStemCount();
+          kickAnimation();
+        }
+
+        canvas.addEventListener('click', function (e) {
+          var rect = canvas.getBoundingClientRect();
+          var x = ((e.clientX - rect.left) / rect.width) * W;
+          var y = ((e.clientY - rect.top) / rect.height) * H;
+          plantAt(Math.max(55, Math.min(W - 55, x)), Math.max(65, Math.min(H - 120, y)));
+        });
+
+        btnPlant.addEventListener('click', function () {
+          plantAt(rand(95, W - 95), rand(90, H - 220));
+        });
+
+        btnRegrow.addEventListener('click', function () {
+          seedInitial();
+        });
+
+        btnPause.addEventListener('click', function () {
+          paused = !paused;
+          btnPause.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          btnPause.textContent = paused ? 'Resume growth' : 'Pause growth';
+          if (!paused) {
+            kickAnimation();
+          } else if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        });
+
+        onThemeChangedCallbacks.push(renderScene);
+        seedInitial();
+      })();
+
+      /* =====================================================================
+         5. INTERACTIVE APPARATUS TABS (Full ARIA Keyboard Support + Jump Links)
+         ===================================================================== */
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.apparatus-tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.plate-panel'));
+
+      function activateTab(tabId, shouldFocus) {
+        tabs.forEach(function (tab) {
+          var selected = tab.id === tabId;
+          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+          tab.setAttribute('tabindex', selected ? '0' : '-1');
+          var ctrl = document.getElementById(tab.getAttribute('aria-controls'));
+          if (ctrl) {
+            ctrl.hidden = !selected;
+          }
+          if (selected && shouldFocus) {
+            tab.focus();
+          }
+        });
+      }
+
+      tabs.forEach(function (tab, idx) {
+        tab.addEventListener('click', function () {
+          activateTab(tab.id, false);
+        });
+        tab.addEventListener('keydown', function (e) {
+          var nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') nextIdx = 0;
+          if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            activateTab(tabs[nextIdx].id, true);
+          }
+        });
+      });
+
+      document.querySelectorAll('.jump-plate').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetTab = btn.getAttribute('data-target-tab');
+          activateTab(targetTab, false);
+          var apparatus = document.getElementById('apparatus');
+          apparatus.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        });
+      });
+
+      /* =====================================================================
+         6. PLATE I: REAL SEAM CARVING DYNAMIC PROGRAMMING ENGINE
+         ===================================================================== */
+      (function initSeamCarving() {
+        var canvas = document.getElementById('seam-canvas');
+        var fallback = document.getElementById('seam-fallback');
+        var btnCarve1 = document.getElementById('btn-carve-1');
+        var btnCarve20 = document.getElementById('btn-carve-20');
+        var btnStop = document.getElementById('btn-carve-stop');
+        var btnEnergy = document.getElementById('btn-seam-energy');
+        var btnReset = document.getElementById('btn-seam-reset');
+        var widthVal = document.getElementById('seam-width-val');
+        var pctVal = document.getElementById('seam-pct-val');
+        var countVal = document.getElementById('seam-count-val');
+        var statusEl = document.getElementById('seam-status');
+
+        var ctx;
+        try {
+          ctx = canvas.getContext('2d');
+        } catch (e) {
+          ctx = null;
+        }
+
+        if (!ctx) {
+          canvas.style.display = 'none';
+          fallback.classList.add('is-visible');
+          [btnCarve1, btnCarve20, btnStop, btnEnergy, btnReset].forEach(function (b) { b.disabled = true; });
+          return;
+        }
+
+        var ORIG_W = 224;
+        var H = 132;
+        var MIN_W = 92;
+        var DISP_W = 448;
+        var DISP_H = 264;
+
+        var curW = ORIG_W;
+        var seamsRemoved = 0;
+        var pixels = null;
+        var energy = null;
+        var seam = null;
+        var showEnergy = false;
+        var batchTimer = null;
+        var batchRemaining = 0;
+        var batchTotal = 0;
+
+        /* Paint a clear, high-contrast woodblock scene (low-energy sky/water, high-energy pagoda + floral branch) */
+        function buildSourceImage() {
+          var off = document.createElement('canvas');
+          off.width = ORIG_W;
+          off.height = H;
+          var octx = off.getContext('2d');
+
+          /* Calm twilight/paper sky gradient */
+          var sky = octx.createLinearGradient(0, 0, 0, H * 0.72);
+          sky.addColorStop(0, '#ebe3d3');
+          sky.addColorStop(1, '#f7f1e5');
+          octx.fillStyle = sky;
+          octx.fillRect(0, 0, ORIG_W, H);
+
+          /* Soft distant mountain ridge */
+          octx.fillStyle = '#c5cdc5';
+          octx.beginPath();
+          octx.moveTo(0, 92);
+          octx.quadraticCurveTo(55, 58, 118, 86);
+          octx.quadraticCurveTo(175, 54, ORIG_W, 82);
+          octx.lineTo(ORIG_W, H);
+          octx.lineTo(0, H);
+          octx.closePath();
+          octx.fill();
+
+          /* Calm water band */
+          octx.fillStyle = '#dce2df';
+          octx.fillRect(0, 96, ORIG_W, H - 96);
+
+          /* High-energy subject 1 (left-center): crisp vermilion Torii gate */
+          octx.fillStyle = '#a83625';
+          octx.fillRect(36, 46, 7, 56);
+          octx.fillRect(72, 46, 7, 56);
+          octx.fillRect(26, 41, 63, 7);
+          octx.fillRect(31, 55, 53, 5);
+          octx.fillStyle = '#24221f';
+          octx.fillRect(24, 38, 67, 4);
+
+          /* High-energy subject 2 (right-center): dark ink pine & coral blossom cluster */
+          octx.strokeStyle = '#243028';
+          octx.lineWidth = 4;
+          octx.beginPath();
+          octx.moveTo(186, 108);
+          octx.quadraticCurveTo(174, 72, 166, 38);
+          octx.stroke();
+
+          octx.fillStyle = '#385242';
+          var foliage = [[154, 52, 12], [176, 58, 13], [164, 38, 14], [183, 44, 10]];
+          foliage.forEach(function (f) {
+            octx.beginPath();
+            octx.arc(f[0], f[1], f[2], 0, Math.PI * 2);
+            octx.fill();
+          });
+
+          octx.fillStyle = '#de7e68';
+          var flowers = [[158, 42, 7], [175, 48, 8], [168, 30, 6]];
+          flowers.forEach(function (fl) {
+            octx.beginPath();
+            octx.arc(fl[0], fl[1], fl[2], 0, Math.PI * 2);
+            octx.fill();
+            octx.fillStyle = '#f8f0df';
+            octx.beginPath();
+            octx.arc(fl[0], fl[1], 2.2, 0, Math.PI * 2);
+            octx.fill();
+            octx.fillStyle = '#de7e68';
+          });
+
+          /* Small sun disc */
+          octx.fillStyle = '#d96f59';
+          octx.beginPath();
+          octx.arc(118, 30, 11, 0, Math.PI * 2);
+          octx.fill();
+
+          return new Uint8ClampedArray(octx.getImageData(0, 0, ORIG_W, H).data);
+        }
+
+        function computeEnergyAndSeam() {
+          var n = curW * H;
+          var gray = new Float32Array(n);
+          for (var i = 0; i < n; i++) {
+            var p = i * 4;
+            gray[i] = 0.299 * pixels[p] + 0.587 * pixels[p + 1] + 0.114 * pixels[p + 2];
+          }
+
+          energy = new Float32Array(n);
+          for (var y = 0; y < H; y++) {
+            var yUp = y > 0 ? y - 1 : 0;
+            var yDn = y < H - 1 ? y + 1 : H - 1;
+            for (var x = 0; x < curW; x++) {
+              var xLt = x > 0 ? x - 1 : 0;
+              var xRt = x < curW - 1 ? x + 1 : curW - 1;
+              var gx = Math.abs(gray[y * curW + xRt] - gray[y * curW + xLt]);
+              var gy = Math.abs(gray[yDn * curW + x] - gray[yUp * curW + x]);
+              energy[y * curW + x] = gx + gy;
+            }
+          }
+
+          /* Dynamic Programming cumulative table */
+          var M = new Float32Array(n);
+          var back = new Int8Array(n);
+          for (var x0 = 0; x0 < curW; x0++) {
+            M[x0] = energy[x0];
+          }
+          for (var row = 1; row < H; row++) {
+            var prevOff = (row - 1) * curW;
+            var curOff = row * curW;
+            for (var col = 0; col < curW; col++) {
+              var bestVal = M[prevOff + col];
+              var bestDir = 0;
+              if (col > 0 && M[prevOff + col - 1] < bestVal) {
+                bestVal = M[prevOff + col - 1];
+                bestDir = -1;
+              }
+              if (col < curW - 1 && M[prevOff + col + 1] < bestVal) {
+                bestVal = M[prevOff + col + 1];
+                bestDir = 1;
+              }
+              M[curOff + col] = energy[curOff + col] + bestVal;
+              back[curOff + col] = bestDir;
+            }
+          }
+
+          /* Backtrack minimum energy seam from bottom row */
+          var minX = 0;
+          var minE = M[(H - 1) * curW];
+          for (var c = 1; c < curW; c++) {
+            var val = M[(H - 1) * curW + c];
+            if (val < minE) {
+              minE = val;
+              minX = c;
+            }
+          }
+
+          seam = new Int32Array(H);
+          var sx = minX;
+          for (var r = H - 1; r >= 0; r--) {
+            seam[r] = sx;
+            sx += back[r * curW + sx];
+          }
+        }
+
+        function renderSeamCanvas() {
+          var matColor = isDarkTheme() ? '#1a1815' : '#ede6d8';
+          var borderInk = isDarkTheme() ? 'rgba(238, 232, 220, 0.25)' : 'rgba(24, 22, 20, 0.25)';
+          var seamInk = isDarkTheme() ? '#ff7d66' : '#c9331e';
+
+          ctx.fillStyle = matColor;
+          ctx.fillRect(0, 0, DISP_W, DISP_H);
+
+          var off = document.createElement('canvas');
+          off.width = curW;
+          off.height = H;
+          var octx = off.getContext('2d');
+          var imgData = octx.createImageData(curW, H);
+
+          if (showEnergy) {
+            for (var i = 0; i < curW * H; i++) {
+              var v = Math.min(255, Math.round(energy[i] * 2.2));
+              var p = i * 4;
+              imgData.data[p] = Math.min(255, v + 18);
+              imgData.data[p + 1] = Math.min(255, v + 14);
+              imgData.data[p + 2] = Math.min(255, v + 8);
+              imgData.data[p + 3] = 255;
+            }
+          } else {
+            imgData.data.set(pixels);
+          }
+          octx.putImageData(imgData, 0, 0);
+
+          var drawW = curW * 2;
+          var offsetX = Math.round((DISP_W - drawW) / 2);
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(off, 0, 0, curW, H, offsetX, 0, drawW, DISP_H);
+
+          /* Frame the active carved plate */
+          ctx.strokeStyle = borderInk;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(offsetX + 0.5, 0.5, drawW - 1, DISP_H - 1);
+
+          /* Overlay the next minimum-energy seam */
+          if (seam && curW > MIN_W) {
+            ctx.fillStyle = seamInk;
+            for (var y = 0; y < H; y++) {
+              ctx.fillRect(offsetX + seam[y] * 2, y * 2, 2, 2);
+            }
+          }
+
+          widthVal.textContent = curW + ' / ' + ORIG_W + ' px';
+          pctVal.textContent = ((curW / ORIG_W) * 100).toFixed(1) + '%';
+          countVal.textContent = seamsRemoved + (seamsRemoved === 1 ? ' seam' : ' seams');
+        }
+
+        function removeOneSeam() {
+          if (curW <= MIN_W) return false;
+          var nextW = curW - 1;
+          var nextPx = new Uint8ClampedArray(nextW * H * 4);
+          for (var y = 0; y < H; y++) {
+            var sx = seam[y];
+            var srcRow = y * curW * 4;
+            var dstRow = y * nextW * 4;
+            if (sx > 0) {
+              nextPx.set(pixels.subarray(srcRow, srcRow + sx * 4), dstRow);
+            }
+            if (sx < curW - 1) {
+              nextPx.set(pixels.subarray(srcRow + (sx + 1) * 4, srcRow + curW * 4), dstRow + sx * 4);
+            }
+          }
+          pixels = nextPx;
+          curW = nextW;
+          seamsRemoved += 1;
+          computeEnergyAndSeam();
+          renderSeamCanvas();
+          return true;
+        }
+
+        function stopBatch(message) {
+          if (batchTimer) {
+            clearTimeout(batchTimer);
+            batchTimer = null;
+          }
+          batchRemaining = 0;
+          btnStop.disabled = true;
+          btnCarve1.disabled = curW <= MIN_W;
+          btnCarve20.disabled = curW <= MIN_W;
+          statusEl.classList.remove('is-working');
+          if (message) statusEl.textContent = message;
+        }
+
+        function resetSeamDemo() {
+          stopBatch();
+          curW = ORIG_W;
+          seamsRemoved = 0;
+          pixels = buildSourceImage();
+          computeEnergyAndSeam();
+          renderSeamCanvas();
+          btnCarve1.disabled = false;
+          btnCarve20.disabled = false;
+          statusEl.textContent = 'Reset to 224 px wide. Vermilion line shows the next minimum-energy seam.';
+        }
+
+        btnCarve1.addEventListener('click', function () {
+          if (removeOneSeam()) {
+            statusEl.textContent = curW <= MIN_W
+              ? 'Reached minimum demonstration width (' + MIN_W + ' px). Click Reset image to restore.'
+              : 'Removed 1 seam. Width is now ' + curW + ' px.';
+            btnCarve1.disabled = curW <= MIN_W;
+            btnCarve20.disabled = curW <= MIN_W;
+          }
+        });
+
+        btnCarve20.addEventListener('click', function () {
+          if (curW <= MIN_W) return;
+          var targetSteps = Math.min(20, curW - MIN_W);
+          if (prefersReducedMotion()) {
+            for (var k = 0; k < targetSteps; k++) {
+              removeOneSeam();
+            }
+            stopBatch('Removed ' + targetSteps + ' seams immediately (reduced motion active).');
+            return;
+          }
+
+          batchTotal = targetSteps;
+          batchRemaining = targetSteps;
+          btnCarve1.disabled = true;
+          btnCarve20.disabled = true;
+          btnStop.disabled = false;
+          statusEl.classList.add('is-working');
+
+          function step() {
+            if (batchRemaining <= 0 || curW <= MIN_W) {
+              stopBatch('Completed batch carve. Width is now ' + curW + ' px.');
+              return;
+            }
+            var done = batchTotal - batchRemaining + 1;
+            statusEl.textContent = 'Carving seam ' + done + ' of ' + batchTotal + '...';
+            removeOneSeam();
+            batchRemaining -= 1;
+            if (batchRemaining > 0 && curW > MIN_W) {
+              batchTimer = setTimeout(step, 55);
+            } else {
+              stopBatch('Completed ' + done + ' seams. Width is now ' + curW + ' px.');
+            }
+          }
+          step();
+        });
+
+        btnStop.addEventListener('click', function () {
+          stopBatch('Paused batch carving at ' + curW + ' px width.');
+        });
+
+        btnEnergy.addEventListener('click', function () {
+          showEnergy = !showEnergy;
+          btnEnergy.setAttribute('aria-pressed', showEnergy ? 'true' : 'false');
+          btnEnergy.textContent = showEnergy ? 'Show woodblock scene' : 'Show energy map';
+          renderSeamCanvas();
+        });
+
+        btnReset.addEventListener('click', resetSeamDemo);
+        onThemeChangedCallbacks.push(renderSeamCanvas);
+        resetSeamDemo();
+      })();
+
+      /* =====================================================================
+         7. PLATE II: REAL REVERSE-MODE AUTOGRAD ENGINE & LOSS TRAJECTORY
+         ===================================================================== */
+      (function initAutograd() {
+        var x1 = 0.8;
+        var x2 = -0.5;
+        var targetY = 0.75;
+
+        var sW1 = document.getElementById('slider-w1');
+        var sW2 = document.getElementById('slider-w2');
+        var sB = document.getElementById('slider-b');
+        var sLr = document.getElementById('slider-lr');
+
+        var lblW1 = document.getElementById('lbl-w1');
+        var lblW2 = document.getElementById('lbl-w2');
+        var lblB = document.getElementById('lbl-b');
+        var lblLr = document.getElementById('lbl-lr');
+
+        var btnStep1 = document.getElementById('btn-sgd-1');
+        var btnStep10 = document.getElementById('btn-sgd-10');
+        var btnRand = document.getElementById('btn-sgd-rand');
+        var btnReset = document.getElementById('btn-sgd-reset');
+        var statusEl = document.getElementById('ag-status');
+        var stepCountEl = document.getElementById('ag-step-count');
+        var lossLine = document.getElementById('ag-loss-line');
+        var lossDots = document.getElementById('ag-loss-dots');
+
+        var state = { w1: 0.4, w2: -0.9, b: 0.1, lr: 0.35, steps: 0, history: [] };
+        var sgdTimer = null;
+
+        function fmt(v) {
+          return (v >= 0 ? ' ' : '') + v.toFixed(3);
+        }
+
+        function computeGraph() {
+          var p1 = state.w1 * x1;
+          var p2 = state.w2 * x2;
+          var s = p1 + p2;
+          var z = s + state.b;
+          var y = Math.tanh(z);
+          var diff = y - targetY;
+          var loss = 0.5 * diff * diff;
+
+          /* Reverse-mode backpropagation */
+          var dY = diff;
+          var dZ = dY * (1 - y * y);
+          var dS = dZ;
+          var dB = dZ;
+          var dP1 = dS;
+          var dP2 = dS;
+          var dW1 = dP1 * x1;
+          var dW2 = dP2 * x2;
+
+          return {
+            p1: p1, p2: p2, s: s, z: z, y: y, loss: loss,
+            dY: dY, dZ: dZ, dS: dS, dB: dB, dP1: dP1, dP2: dP2, dW1: dW1, dW2: dW2
+          };
+        }
+
+        function setEdgeWeight(id, grad) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          var w = Math.min(3.4, 1.1 + Math.abs(grad) * 4.5);
+          el.setAttribute('stroke-width', w.toFixed(2));
+          el.setAttribute('stroke', Math.abs(grad) > 0.08 ? 'var(--vermilion)' : 'var(--rule-strong)');
+        }
+
+        function renderLossChart() {
+          var hist = state.history;
+          stepCountEl.textContent = 'Step ' + state.steps;
+          if (!hist.length) return;
+          var maxL = Math.max.apply(null, hist.concat([0.05]));
+          var pts = [];
+          while (lossDots.firstChild) lossDots.removeChild(lossDots.firstChild);
+
+          var count = hist.length;
+          for (var i = 0; i < count; i++) {
+            var cx = count === 1 ? 140 : 12 + (i / (count - 1)) * 256;
+            var cy = 60 - (hist[i] / maxL) * 48;
+            pts.push(cx.toFixed(1) + ',' + cy.toFixed(1));
+            var dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            dot.setAttribute('cx', cx.toFixed(1));
+            dot.setAttribute('cy', cy.toFixed(1));
+            dot.setAttribute('r', i === count - 1 ? '3.4' : '2');
+            dot.setAttribute('fill', i === count - 1 ? 'var(--vermilion)' : 'var(--indigo)');
+            lossDots.appendChild(dot);
+          }
+          lossLine.setAttribute('points', pts.join(' '));
+        }
+
+        function renderGraph() {
+          var g = computeGraph();
+          sW1.value = state.w1.toFixed(2);
+          sW2.value = state.w2.toFixed(2);
+          sB.value = state.b.toFixed(2);
+          sLr.value = state.lr.toFixed(2);
+
+          lblW1.textContent = state.w1.toFixed(2);
+          lblW2.textContent = state.w2.toFixed(2);
+          lblB.textContent = state.b.toFixed(2);
+          lblLr.textContent = state.lr.toFixed(2);
+
+          document.getElementById('ag-w1-v').textContent = 'val:' + fmt(state.w1);
+          document.getElementById('ag-w1-g').textContent = 'grd:' + fmt(g.dW1);
+          document.getElementById('ag-w2-v').textContent = 'val:' + fmt(state.w2);
+          document.getElementById('ag-w2-g').textContent = 'grd:' + fmt(g.dW2);
+          document.getElementById('ag-p1-v').textContent = 'val:' + fmt(g.p1);
+          document.getElementById('ag-p1-g').textContent = 'grd:' + fmt(g.dP1);
+          document.getElementById('ag-p2-v').textContent = 'val:' + fmt(g.p2);
+          document.getElementById('ag-p2-g').textContent = 'grd:' + fmt(g.dP2);
+          document.getElementById('ag-s-v').textContent = 'val:' + fmt(g.s);
+          document.getElementById('ag-s-g').textContent = 'grd:' + fmt(g.dS);
+          document.getElementById('ag-b-v').textContent = 'val:' + fmt(state.b);
+          document.getElementById('ag-b-g').textContent = 'grd:' + fmt(g.dB);
+          document.getElementById('ag-z-v').textContent = 'val:' + fmt(g.z);
+          document.getElementById('ag-z-g').textContent = 'grd:' + fmt(g.dZ);
+          document.getElementById('ag-y-v').textContent = 'val:' + fmt(g.y);
+          document.getElementById('ag-y-g').textContent = 'grd:' + fmt(g.dY);
+          document.getElementById('ag-loss-text').textContent = 'Loss L = ' + g.loss.toFixed(5);
+
+          setEdgeWeight('edge-w1-p1', g.dW1);
+          setEdgeWeight('edge-w2-p2', g.dW2);
+          setEdgeWeight('edge-p1-s', g.dP1);
+          setEdgeWeight('edge-p2-s', g.dP2);
+          setEdgeWeight('edge-s-z', g.dS);
+          setEdgeWeight('edge-b-z', g.dB);
+          setEdgeWeight('edge-z-y', g.dZ);
+
+          renderLossChart();
+          return g;
+        }
+
+        function recordInitialHistory() {
+          var g = computeGraph();
+          state.steps = 0;
+          state.history = [g.loss];
+          renderGraph();
+        }
+
+        function doOneSgdStep() {
+          var g = computeGraph();
+          state.w1 = Math.max(-2, Math.min(2, state.w1 - state.lr * g.dW1));
+          state.w2 = Math.max(-2, Math.min(2, state.w2 - state.lr * g.dW2));
+          state.b = Math.max(-1.5, Math.min(1.5, state.b - state.lr * g.dB));
+          state.steps += 1;
+          var next = computeGraph();
+          state.history.push(next.loss);
+          if (state.history.length > 26) state.history.shift();
+          renderGraph();
+          return next;
+        }
+
+        function clearSgdTimer() {
+          if (sgdTimer) {
+            clearTimeout(sgdTimer);
+            sgdTimer = null;
+          }
+          btnStep1.disabled = false;
+          btnStep10.disabled = false;
+          statusEl.classList.remove('is-working');
+        }
+
+        function onManualSlider() {
+          clearSgdTimer();
+          state.w1 = parseFloat(sW1.value);
+          state.w2 = parseFloat(sW2.value);
+          state.b = parseFloat(sB.value);
+          state.lr = parseFloat(sLr.value);
+          recordInitialHistory();
+          statusEl.textContent = 'Parameters updated manually. Gradients recomputed.';
+        }
+
+        [sW1, sW2, sB, sLr].forEach(function (el) {
+          el.addEventListener('input', onManualSlider);
+        });
+
+        btnStep1.addEventListener('click', function () {
+          clearSgdTimer();
+          var res = doOneSgdStep();
+          statusEl.textContent = 'Step ' + state.steps + ' applied. Loss L = ' + res.loss.toFixed(5) + '.';
+        });
+
+        btnStep10.addEventListener('click', function () {
+          clearSgdTimer();
+          if (prefersReducedMotion()) {
+            var res;
+            for (var i = 0; i < 10; i++) res = doOneSgdStep();
+            statusEl.textContent = 'Ran 10 steps immediately. Loss L = ' + res.loss.toFixed(5) + '.';
+            return;
+          }
+          var rem = 10;
+          btnStep1.disabled = true;
+          btnStep10.disabled = true;
+          statusEl.classList.add('is-working');
+          function nextStep() {
+            var done = 11 - rem;
+            statusEl.textContent = 'Running descent step ' + done + ' of 10...';
+            var res = doOneSgdStep();
+            rem -= 1;
+            if (rem > 0) {
+              sgdTimer = setTimeout(nextStep, 75);
+            } else {
+              clearSgdTimer();
+              statusEl.textContent = 'Completed 10 descent steps. Loss L = ' + res.loss.toFixed(5) + '.';
+            }
+          }
+          nextStep();
+        });
+
+        btnRand.addEventListener('click', function () {
+          clearSgdTimer();
+          state.w1 = Math.round((Math.random() * 3.4 - 1.7) * 20) / 20;
+          state.w2 = Math.round((Math.random() * 3.4 - 1.7) * 20) / 20;
+          state.b = Math.round((Math.random() * 2.2 - 1.1) * 20) / 20;
+          recordInitialHistory();
+          statusEl.textContent = 'Randomized weights. Click "Run 1 descent step" or "Run 10 steps" to watch loss converge.';
+        });
+
+        btnReset.addEventListener('click', function () {
+          clearSgdTimer();
+          state.w1 = 0.4;
+          state.w2 = -0.9;
+          state.b = 0.1;
+          state.lr = 0.35;
+          recordInitialHistory();
+          statusEl.textContent = 'Reset to default parameters.';
+        });
+
+        recordInitialHistory();
+      })();
+
+      /* =====================================================================
+         8. PLATE III: TYPERCLI TYPESETTING PROOF TEST
+         ===================================================================== */
+      (function initTyper() {
+        var passages = [
+          'Building a system from scratch reveals every quiet assumption hidden beneath layers of abstraction. When you allocate memory by hand and trace each gradient backward, the machine stops feeling like magic and reads like clear mathematics.',
+          'Good engineering shares a temperament with classical typography and chamber music. Neither tries to overwhelm with noise. Instead, each relies on proportion, restraint, and exact timing so every small detail serves the whole.',
+          'Whether carving low-energy seams out of an image or routing orders across a limit book, the central question rarely changes: what signal genuinely matters, and what structure can be trimmed away without losing truth?'
+        ];
+
+        var displayEl = document.getElementById('typer-display');
+        var inputEl = document.getElementById('typer-input');
+        var wpmEl = document.getElementById('typer-wpm');
+        var accEl = document.getElementById('typer-acc');
+        var progEl = document.getElementById('typer-prog');
+        var statusEl = document.getElementById('typer-status');
+        var resetBtn = document.getElementById('btn-typer-reset');
+        var passageBtns = document.querySelectorAll('.passage-btn');
+
+        var currentIdx = 0;
+        var startTime = null;
+        var finished = false;
+
+        function renderPassage(typed) {
+          var text = passages[currentIdx];
+          var frag = document.createDocumentFragment();
+          var correct = 0;
+          for (var i = 0; i < text.length; i++) {
+            var span = document.createElement('span');
+            span.className = 't-char';
+            span.textContent = text[i];
+            if (i < typed.length) {
+              if (typed[i] === text[i]) {
+                span.classList.add('is-correct');
+                correct += 1;
+              } else {
+                span.classList.add('is-wrong');
+              }
+            } else if (i === typed.length) {
+              span.classList.add('is-current');
+            }
+            frag.appendChild(span);
+          }
+          displayEl.innerHTML = '';
+          displayEl.appendChild(frag);
+          return correct;
+        }
+
+        function resetTest() {
+          startTime = null;
+          finished = false;
+          inputEl.value = '';
+          inputEl.maxLength = passages[currentIdx].length;
+          renderPassage('');
+          wpmEl.textContent = '0 WPM';
+          accEl.textContent = '100%';
+          progEl.textContent = '0 / ' + passages[currentIdx].length + ' chars';
+          statusEl.textContent = 'Ready. Start typing the passage above.';
+        }
+
+        inputEl.addEventListener('input', function () {
+          var text = passages[currentIdx];
+          var typed = inputEl.value.slice(0, text.length);
+          if (inputEl.value.length > text.length) {
+            inputEl.value = typed;
+          }
+          if (!startTime && typed.length > 0) {
+            startTime = performance.now();
+          }
+          var correct = renderPassage(typed);
+          var acc = typed.length === 0 ? 100 : Math.round((correct / typed.length) * 100);
+          accEl.textContent = acc + '%';
+          progEl.textContent = typed.length + ' / ' + text.length + ' chars';
+
+          if (startTime) {
+            var mins = Math.max(0.01, (performance.now() - startTime) / 60000);
+            var wpm = Math.round((correct / 5) / mins);
+            wpmEl.textContent = wpm + ' WPM';
+            if (typed.length === text.length && !finished) {
+              finished = true;
+              statusEl.textContent = 'Finished! Final result: ' + wpm + ' WPM at ' + acc + '% accuracy.';
+            } else if (!finished) {
+              statusEl.textContent = 'Typing in progress...';
+            }
+          }
+        });
+
+        passageBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            currentIdx = parseInt(btn.getAttribute('data-passage'), 10) || 0;
+            passageBtns.forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            resetTest();
+            inputEl.focus();
+          });
+        });
+
+        resetBtn.addEventListener('click', function () {
+          resetTest();
+          inputEl.focus();
+        });
+
+        resetTest();
+      })();
+
+      /* =====================================================================
+         9. COMMONPLACE BOOK FILTER, SEARCH & EMPTY STATE (R-27)
+         ===================================================================== */
+      (function initCommonplaceFilter() {
+        var catBtns = Array.prototype.slice.call(document.querySelectorAll('.cat-filter'));
+        var iprBtn = document.getElementById('btn-ipr-only');
+        var searchInput = document.getElementById('interest-search');
+        var groups = Array.prototype.slice.call(document.querySelectorAll('.catalog-group'));
+        var items = Array.prototype.slice.call(document.querySelectorAll('.catalog-item'));
+        var emptyBox = document.getElementById('interest-empty');
+        var emptyMsg = document.getElementById('interest-empty-msg');
+        var clearBtn = document.getElementById('btn-clear-filters');
+
+        var activeCat = 'all';
+        var iprOnly = false;
+
+        function applyFilters() {
+          var query = (searchInput.value || '').trim().toLowerCase();
+          var totalVisible = 0;
+
+          groups.forEach(function (group) {
+            var gName = group.getAttribute('data-group');
+            var groupCount = 0;
+
+            items.forEach(function (item) {
+              if (item.getAttribute('data-cat') !== gName) return;
+              var catMatch = activeCat === 'all' || activeCat === gName;
+              var iprMatch = !iprOnly || item.getAttribute('data-ipr') === 'true';
+              var textMatch = !query || item.textContent.toLowerCase().indexOf(query) !== -1;
+              var visible = catMatch && iprMatch && textMatch;
+              item.hidden = !visible;
+              if (visible) {
+                groupCount += 1;
+                totalVisible += 1;
+              }
+            });
+
+            group.hidden = groupCount === 0;
+            var badge = group.querySelector('[data-count-for="' + gName + '"]');
+            if (badge) badge.textContent = String(groupCount);
+          });
+
+          emptyBox.hidden = totalVisible > 0;
+          if (totalVisible === 0) {
+            emptyMsg.textContent = query
+              ? 'No entries match "' + searchInput.value.trim() + '" with the active filters.'
+              : 'No entries match the selected category and In Progress (IPR) filter.';
+          }
+        }
+
+        catBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeCat = btn.getAttribute('data-cat');
+            catBtns.forEach(function (b) {
+              b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+            });
+            applyFilters();
+          });
+        });
+
+        iprBtn.addEventListener('click', function () {
+          iprOnly = !iprOnly;
+          iprBtn.setAttribute('aria-pressed', iprOnly ? 'true' : 'false');
+          applyFilters();
+        });
+
+        searchInput.addEventListener('input', applyFilters);
+
+        clearBtn.addEventListener('click', function () {
+          activeCat = 'all';
+          iprOnly = false;
+          searchInput.value = '';
+          catBtns.forEach(function (b) {
+            b.setAttribute('aria-pressed', b.getAttribute('data-cat') === 'all' ? 'true' : 'false');
+          });
+          iprBtn.setAttribute('aria-pressed', 'false');
+          applyFilters();
+          searchInput.focus();
+        });
+
+        applyFilters();
+      })();
+
+      /* =====================================================================
+         10. TORONTO TABLE SPOT PICKER
+         ===================================================================== */
+      (function initTorontoPicker() {
+        var list = document.getElementById('restaurant-list');
+        var btnPick = document.getElementById('btn-pick-spot');
+        var output = document.getElementById('picked-spot-name');
+        var rows = Array.prototype.slice.call(list.querySelectorAll('li'));
+        var lastIdx = -1;
+
+        btnPick.addEventListener('click', function () {
+          if (!rows.length) return;
+          var idx = Math.floor(Math.random() * rows.length);
+          if (rows.length > 1 && idx === lastIdx) {
+            idx = (idx + 1) % rows.length;
+          }
+          lastIdx = idx;
+
+          rows.forEach(function (li, i) {
+            li.classList.toggle('is-picked', i === idx);
+          });
+          output.textContent = rows[idx].textContent.trim();
+        });
+      })();
+
+      /* =====================================================================
+         11. ANTI-SCRAPER EMAIL ASSEMBLER (Success + Error Fallback State, R-27)
+         ===================================================================== */
+      (function initEmailAssembler() {
+        var display = document.getElementById('email-display');
+        var btnReveal = document.getElementById('btn-reveal-email');
+        var btnMail = document.getElementById('btn-open-mail');
+        var statusEl = document.getElementById('email-status');
+
+        function buildAddress() {
+          return ['aditya', 'aa', '.', 'jain', '@', 'mail', '.', 'utoronto', '.', 'ca'].join('');
+        }
+
+        btnReveal.addEventListener('click', function () {
+          var addr = buildAddress();
+          display.textContent = addr;
+          statusEl.classList.remove('is-error');
+
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(addr).then(function () {
+              statusEl.textContent = 'Email revealed and copied to clipboard.';
+            }).catch(function () {
+              statusEl.classList.add('is-error');
+              statusEl.textContent = 'Could not access clipboard automatically. Address is revealed above for manual copy.';
+            });
+          } else {
+            statusEl.classList.add('is-error');
+            statusEl.textContent = 'Automatic clipboard copy is unavailable in this local file context. Address is revealed above for manual copy.';
+          }
+        });
+
+        btnMail.addEventListener('click', function () {
+          var addr = buildAddress();
+          display.textContent = addr;
+          statusEl.classList.remove('is-error');
+          statusEl.textContent = 'Opening default mail client for ' + addr + '.';
+          window.location.href = 'mailto:' + addr;
+        });
+      })();
+    })();
+  </script>
+</body>
+</html>
